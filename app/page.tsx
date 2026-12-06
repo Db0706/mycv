@@ -568,21 +568,8 @@ export default function Portfolio() {
         <section id="focus" style={{ marginBottom: '120px' }}>
           <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '16px' }}>CURRENT FOCUS</p>
 
-          <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#ff6b35', marginBottom: '12px' }}>MY PRODUCTS</p>
-          <div style={{ display: 'grid', gap: '12px', marginBottom: '32px' }}>
-            <Link href="/projects/slops" className="focus-card" style={{ textDecoration: 'none' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <span className="status-growing" style={{ fontSize: '10px', textTransform: 'uppercase', padding: '4px 8px', borderRadius: '4px', fontWeight: 600, letterSpacing: '0.5px' }}>LIVE</span>
-                <span style={{ color: '#333' }}>·</span>
-                <span style={{ fontSize: '11px', color: '#666' }}>Gaming · Web3 · Provably Fair</span>
-              </div>
-              <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>SLOPS</h3>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Provably fair casino app, live on the Solana dApp Store and at play.slops.world. Built solo end to end: game mechanics, fairness proofs, wallet integration, and go-to-market.</p>
-            </Link>
-          </div>
-
           <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#ff6b35', marginBottom: '12px' }}>CLIENT WORK</p>
-          <div style={{ display: 'grid', gap: '12px' }}>
+          <div style={{ display: 'grid', gap: '12px', marginBottom: '32px' }}>
             <Link href="/projects/network-and-chill" className="focus-card" style={{ textDecoration: 'none' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                 <span className="status-building" style={{ fontSize: '10px', textTransform: 'uppercase', padding: '4px 8px', borderRadius: '4px', fontWeight: 600, letterSpacing: '0.5px' }}>BUILDING</span>
@@ -591,6 +578,19 @@ export default function Portfolio() {
               </div>
               <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Network &amp; Chill</h3>
               <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Lead engineer for N&amp;C Club: rebuilt iOS and Android apps (v2.0.0), a standalone self-hosted AI model, and the backend infrastructure behind it all.</p>
+            </Link>
+          </div>
+
+          <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#ff6b35', marginBottom: '12px' }}>R&amp;D</p>
+          <div style={{ display: 'grid', gap: '12px' }}>
+            <Link href="/projects/nocturne" className="focus-card" style={{ textDecoration: 'none' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                <span className="status-building" style={{ fontSize: '10px', textTransform: 'uppercase', padding: '4px 8px', borderRadius: '4px', fontWeight: 600, letterSpacing: '0.5px' }}>R&amp;D</span>
+                <span style={{ color: '#333' }}>·</span>
+                <span style={{ fontSize: '11px', color: '#666' }}>Privacy · Web3</span>
+              </div>
+              <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Nocturne</h3>
+              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>iOS privacy wallet pushing boundaries with ZK-SNARKs, stealth addresses, TOR routing, and cross-chain bridges. My R&amp;D testbed for privacy and cryptography that feeds back into the products I ship.</p>
             </Link>
           </div>
         </section>
@@ -630,6 +630,16 @@ export default function Portfolio() {
           {/* Active Projects */}
           <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '12px', marginTop: '32px' }}>ACTIVE</p>
           <div style={{ display: 'grid', gap: '12px', marginBottom: '32px' }}>
+            <Link href="/projects/slops" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
+                <div style={{ flex: 1 }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>SLOPS</h3>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Provably fair casino app, live on the Solana dApp Store and at play.slops.world. Built solo end to end: game mechanics, fairness proofs, wallet integration, and go-to-market.</p>
+                </div>
+                <span className="project-badge-live" style={{ textDecoration: 'none' }}>LIVE</span>
+              </div>
+            </Link>
+
             <Link href="/projects/litmus" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
@@ -647,20 +657,6 @@ export default function Portfolio() {
                   <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>TG/Line bots automating business operations for web2 clients. Payment processing, customer support, and custom workflows.</p>
                 </div>
                 <span className="project-badge-live" style={{ textDecoration: 'none' }}>ACTIVE</span>
-              </div>
-            </Link>
-          </div>
-
-          {/* R&D */}
-          <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '12px' }}>R&amp;D</p>
-          <div style={{ display: 'grid', gap: '12px', marginBottom: '32px' }}>
-            <Link href="/projects/nocturne" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
-                <div style={{ flex: 1 }}>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Nocturne</h3>
-                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>iOS privacy wallet pushing boundaries with ZK-SNARKs, stealth addresses, TOR routing, and cross-chain bridges. My R&amp;D testbed for privacy and cryptography that feeds back into the products I ship.</p>
-                </div>
-                <span className="project-badge-live" style={{ textDecoration: 'none' }}>R&amp;D</span>
               </div>
             </Link>
           </div>
