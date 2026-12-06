@@ -587,10 +587,10 @@ export default function Portfolio() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                 <span className="status-building" style={{ fontSize: '10px', textTransform: 'uppercase', padding: '4px 8px', borderRadius: '4px', fontWeight: 600, letterSpacing: '0.5px' }}>R&amp;D</span>
                 <span style={{ color: '#333' }}>·</span>
-                <span style={{ fontSize: '11px', color: '#666' }}>Privacy · Web3</span>
+                <span style={{ fontSize: '11px', color: '#666' }}>Privacy · Protocol R&amp;D · Solana</span>
               </div>
               <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Nocturne</h3>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>iOS privacy wallet pushing boundaries with ZK-SNARKs, stealth addresses, TOR routing, and cross-chain bridges. My R&amp;D testbed for privacy and cryptography that feeds back into the products I ship.</p>
+              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Protocol-level privacy infrastructure R&amp;D on Solana: private account retrieval, client-side ZK proofs of funds, and account-state verification anyone can check, with no trusted intermediaries.</p>
             </Link>
           </div>
         </section>
