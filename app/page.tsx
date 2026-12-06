@@ -472,7 +472,7 @@ export default function Portfolio() {
               <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.7, marginTop: '8px', marginBottom: 0 }}>Just give me whatever info or ideas you have. I&apos;ll run with it.</p>
               <div style={{ background: '#0f0f0f', border: '1px solid #1a1a1a', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
                 <p style={{ fontSize: '13px', color: '#999', fontStyle: 'italic', margin: 0 }}>&quot;Uber, but for dog walking.&quot;</p>
-                <p style={{ fontSize: '12px', color: '#666', marginTop: '8px', marginBottom: 0 }}>One line like this is a perfectly good starting point. A brief this size is now a full product in beta.</p>
+                <p style={{ fontSize: '12px', color: '#666', marginTop: '8px', marginBottom: 0 }}>One line like this is a perfectly good starting point. A brief this size became a full product, taken to beta and sold.</p>
               </div>
             </div>
 
@@ -525,8 +525,8 @@ export default function Portfolio() {
               },
               {
                 title: 'Mobile',
-                proof: 'iOS apps from first commit to App Store and TestFlight beta.',
-                tags: ['React Native', 'Expo', 'Swift', 'Kotlin', 'Push Notifications', 'Live Geolocation', 'App Store / Play Store'],
+                proof: 'iOS and Android apps from first commit to the App Store, Google Play and the Solana dApp Store.',
+                tags: ['React Native', 'Expo', 'Swift', 'Kotlin', 'Push Notifications', 'Live Geolocation', 'In-App Payments', 'App Store / Play Store', 'Solana dApp Store'],
               },
               {
                 title: 'Web3 & Smart Contracts',
@@ -545,8 +545,8 @@ export default function Portfolio() {
               },
               {
                 title: 'AI Engineering',
-                proof: 'AI pipelines and agents in production products, not just autocomplete.',
-                tags: ['Claude API', 'OpenAI API', 'Agent Workflows', 'MCP', 'RAG', 'Tool Use', 'Generation Pipelines'],
+                proof: 'AI pipelines, agents and a standalone self-hosted model in production products, not just autocomplete.',
+                tags: ['Claude API', 'OpenAI API', 'Self-Hosted LLMs', 'Python / FastAPI', 'Agent Workflows', 'MCP', 'RAG', 'Tool Use', 'Generation Pipelines'],
               },
             ].map((group) => (
               <div key={group.title} style={{ background: '#0f0f0f', border: '1px solid #1a1a1a', borderRadius: '8px', padding: '20px' }}>
@@ -572,35 +572,25 @@ export default function Portfolio() {
           <div style={{ display: 'grid', gap: '12px', marginBottom: '32px' }}>
             <Link href="/projects/slops" className="focus-card" style={{ textDecoration: 'none' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <span className="status-growing" style={{ fontSize: '10px', textTransform: 'uppercase', padding: '4px 8px', borderRadius: '4px', fontWeight: 600, letterSpacing: '0.5px' }}>BETA</span>
+                <span className="status-growing" style={{ fontSize: '10px', textTransform: 'uppercase', padding: '4px 8px', borderRadius: '4px', fontWeight: 600, letterSpacing: '0.5px' }}>LIVE</span>
                 <span style={{ color: '#333' }}>·</span>
                 <span style={{ fontSize: '11px', color: '#666' }}>Gaming · Web3 · Provably Fair</span>
               </div>
               <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>SLOPS</h3>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Provably fair casino app in beta. Built solo end to end: game mechanics, fairness proofs, wallet integration, and go-to-market.</p>
+              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Provably fair casino app, live on the Solana dApp Store and at play.slops.world. Built solo end to end: game mechanics, fairness proofs, wallet integration, and go-to-market.</p>
             </Link>
           </div>
 
           <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#ff6b35', marginBottom: '12px' }}>CLIENT WORK</p>
           <div style={{ display: 'grid', gap: '12px' }}>
-            <Link href="/projects/influence-asap" className="focus-card" style={{ textDecoration: 'none' }}>
+            <Link href="/projects/network-and-chill" className="focus-card" style={{ textDecoration: 'none' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                 <span className="status-building" style={{ fontSize: '10px', textTransform: 'uppercase', padding: '4px 8px', borderRadius: '4px', fontWeight: 600, letterSpacing: '0.5px' }}>BUILDING</span>
                 <span style={{ color: '#333' }}>·</span>
-                <span style={{ fontSize: '11px', color: '#666' }}>Web2 · Marketplace · Client Work</span>
+                <span style={{ fontSize: '11px', color: '#666' }}>Mobile · AI · Infrastructure · Client Work</span>
               </div>
-              <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Influence ASAP</h3>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>KOL-brand matchmaking service, built end to end as a web2 contract. Discovery, deal flow, and campaign management between brands and creators.</p>
-            </Link>
-
-            <Link href="/projects/myro-walk" className="focus-card" style={{ textDecoration: 'none' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <span className="status-growing" style={{ fontSize: '10px', textTransform: 'uppercase', padding: '4px 8px', borderRadius: '4px', fontWeight: 600, letterSpacing: '0.5px' }}>BETA · 85%</span>
-                <span style={{ color: '#333' }}>·</span>
-                <span style={{ fontSize: '11px', color: '#666' }}>Mobile · iOS · Client Work</span>
-              </div>
-              <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>MYRO Dog Walking App</h3>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Uber for dog walking, built for the MYRO meme coin community. On-demand matching, live tracking, and payments, now in beta testing.</p>
+              <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Network &amp; Chill</h3>
+              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Lead engineer for N&amp;C Club: rebuilt iOS and Android apps (v2.0.0), a standalone self-hosted AI model, and the backend infrastructure behind it all.</p>
             </Link>
           </div>
         </section>
@@ -661,16 +651,16 @@ export default function Portfolio() {
             </Link>
           </div>
 
-          {/* MVP */}
-          <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '12px' }}>MVP</p>
+          {/* R&D */}
+          <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '12px' }}>R&amp;D</p>
           <div style={{ display: 'grid', gap: '12px', marginBottom: '32px' }}>
             <Link href="/projects/nocturne" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
                   <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Nocturne</h3>
-                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>iOS privacy wallet pushing boundaries with ZK-SNARKs, stealth addresses, TOR routing, and cross-chain bridges. React Native with hardware-backed security showcasing advanced cryptography.</p>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>iOS privacy wallet pushing boundaries with ZK-SNARKs, stealth addresses, TOR routing, and cross-chain bridges. My R&amp;D testbed for privacy and cryptography that feeds back into the products I ship.</p>
                 </div>
-                <span className="project-badge-repo" style={{ textDecoration: 'none' }}>MVP</span>
+                <span className="project-badge-live" style={{ textDecoration: 'none' }}>R&amp;D</span>
               </div>
             </Link>
           </div>
@@ -678,6 +668,26 @@ export default function Portfolio() {
           {/* Past */}
           <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '12px' }}>PAST</p>
           <div style={{ display: 'grid', gap: '12px' }}>
+            <Link href="/projects/influence-asap" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
+                <div style={{ flex: 1 }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Influence ASAP</h3>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>KOL-brand matchmaking platform, built end to end as a web2 contract. Complete and handed over; now in the client&apos;s pilot testing.</p>
+                </div>
+                <span className="project-badge-repo" style={{ textDecoration: 'none' }}>DELIVERED</span>
+              </div>
+            </Link>
+
+            <Link href="/projects/myro-walk" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
+                <div style={{ flex: 1 }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>MYRO Dog Walking App</h3>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Uber for dog walking, built for the MYRO meme coin community. Taken from a one-line brief to beta, then sold.</p>
+                </div>
+                <span className="project-badge-repo" style={{ textDecoration: 'none' }}>SOLD</span>
+              </div>
+            </Link>
+
             <Link href="/projects/scrolly" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>

@@ -2,7 +2,7 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
-  status: 'active' | 'in-build' | 'mvp' | 'beta' | 'sunset' | 'past' | 'archived';
+  status: 'live' | 'active' | 'in-build' | 'r-and-d' | 'mvp' | 'beta' | 'delivered' | 'sold' | 'sunset' | 'past' | 'archived';
   tagline: string;
   description: string;
   fullDescription: string[];
@@ -21,14 +21,44 @@ export type Project = {
 
 export const projectsData: Project[] = [
   {
+    slug: 'network-and-chill',
+    title: 'Network & Chill',
+    category: 'Mobile · AI · Infrastructure · Client Work',
+    status: 'active',
+    tagline: 'Mobile apps, a standalone AI model and backend infra for a members club',
+    description: 'Lead engineer for N&C Club: rebuilt iOS and Android apps (v2.0.0), a standalone self-hosted AI model, and the backend infrastructure behind it all.',
+    fullDescription: [
+      'Network & Chill runs N&C Club, a members community for entrepreneurs. I own engineering across their whole product: the mobile apps, the AI, and the backend that powers them.',
+      'Mobile: a full v2.0.0 rebuild of the iOS and Android apps. New black-and-gold design system, redesigned community, events, news, perks and jobs, one-year membership tiers (Essential, VIP Lite, VIP Premier) with in-app payments, persistent sign-in, global search, and a long list of crash and stability fixes.',
+      'AI: a standalone AI model powering Talia, the club\'s AI assistant. It is self-hosted on infrastructure we control, so member conversations and profile data never go to an outside AI provider. Member matching moved off third-party AI to in-house scoring as the first step.',
+      'Backend: the API, auth, payments and data layer behind the apps, being moved onto infrastructure the club owns while keeping every version of the app already on members\' phones working.',
+    ],
+    image: '',
+    tech: [
+      'Mobile: React Native, TypeScript, iOS, Android, Redux Toolkit, Stripe, Auth0, OneSignal',
+      'AI: Python, FastAPI, open-weight LLMs, self-hosted GPU inference, Docker',
+      'Backend: Node.js, serverless functions, MongoDB, Auth0, Stripe',
+      'Release: App Store Connect, TestFlight, Google Play',
+    ],
+    features: [
+      'Full v2.0.0 redesign of the iOS and Android apps',
+      'Tiered one-year memberships with in-app payments and renewals',
+      'Standalone, self-hosted AI model for the Talia assistant',
+      'Privacy-first: member data never leaves club-controlled infrastructure',
+      'In-house member matching, no third-party AI',
+      'Backend migration without breaking older app versions in the wild',
+      'Release management across App Store and Google Play',
+    ],
+  },
+  {
     slug: 'slops',
     title: 'SLOPS',
     category: 'Gaming · Web3 · Provably Fair',
-    status: 'beta',
-    tagline: 'Provably fair casino app, built solo from the ground up',
-    description: 'Provably fair casino app currently in beta. Built solo end to end: game mechanics, fairness proofs, wallet integration, and go-to-market.',
+    status: 'live',
+    tagline: 'Provably fair casino app, built solo and live on the Solana dApp Store',
+    description: 'Provably fair casino app, live on the Solana dApp Store and at play.slops.world. Built solo end to end: game mechanics, fairness proofs, wallet integration, and go-to-market.',
     fullDescription: [
-      'SLOPS is a provably fair casino app currently in beta, built solo from a blank repo with product, engineering, and go-to-market all owned end to end.',
+      'SLOPS is a provably fair casino app, now finished and live on the Solana dApp Store and on the web at play.slops.world. Built solo from a blank repo with product, engineering, and go-to-market all owned end to end.',
       'The product is designed around tight engagement loops, monetisation from day one, and a marketing-first launch strategy.',
       'Every game outcome is cryptographically verifiable, so players can independently prove each result is fair. Trust is built into the product rather than promised by it.',
     ],
@@ -41,19 +71,22 @@ export const projectsData: Project[] = [
       'Engagement and retention loops designed in from day one',
       'Monetisation built into the core product',
       'Marketing-first go-to-market',
+      'Shipped to the Solana dApp Store and the web',
     ],
+    liveUrl: 'https://play.slops.world',
   },
   {
     slug: 'influence-asap',
     title: 'Influence ASAP',
     category: 'Web2 · Marketplace · Client Work',
-    status: 'active',
-    tagline: 'KOL-brand matchmaking platform, built end to end as contract work',
-    description: 'Contract build of a matchmaking service connecting KOLs and influencers with brands. Owning full-stack development end to end.',
+    status: 'delivered',
+    tagline: 'KOL-brand matchmaking platform, built end to end and handed over',
+    description: 'Contract build of a matchmaking service connecting KOLs and influencers with brands. Delivered end to end and handed over; now in the client\'s pilot testing.',
     fullDescription: [
       'Influence ASAP is a web2 matchmaking platform connecting brands with KOLs and influencers for sponsored campaigns.',
-      'I am the contract engineer on the build, owning the product end to end, from data model and matching logic through to the client-facing dashboards.',
+      'I was the contract engineer on the build, owning the product end to end, from data model and matching logic through to the client-facing dashboards.',
       'The platform streamlines discovery, outreach, and deal flow between brands and creators into a single service.',
+      'The build is complete and handed over to the client, who are now running it through pilot testing.',
     ],
     image: '',
     tech: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Stripe', 'Tailwind CSS'],
@@ -65,18 +98,22 @@ export const projectsData: Project[] = [
       'Payments and invoicing',
       'Full-stack build owned end to end',
     ],
+    stats: [
+      { label: 'Build', value: 'Complete' },
+      { label: 'Stage', value: 'Client pilot' },
+    ],
   },
   {
     slug: 'myro-walk',
     title: 'MYRO Dog Walking App',
     category: 'Mobile · iOS · Client Work',
-    status: 'beta',
-    tagline: 'Uber for dog walking, built for the MYRO community',
-    description: 'On-demand dog walking iOS app for the MYRO meme coin community, with Uber-style matching between owners and walkers. In beta testing, ~85% complete.',
+    status: 'sold',
+    tagline: 'Uber for dog walking, built for the MYRO community, and sold',
+    description: 'On-demand dog walking iOS app for the MYRO meme coin community, with Uber-style matching between owners and walkers. Taken from a one-line brief to beta, then sold.',
     fullDescription: [
       'An iOS app built for the MYRO meme coin community: on-demand dog walking with Uber-style matching between dog owners and nearby walkers.',
       'Owners request a walk, walkers accept, and the app handles live tracking, scheduling, and payment, all wrapped in the MYRO brand.',
-      'Currently around 85% complete and in beta testing with the community.',
+      'Taken from a one-line brief ("Uber, but for dog walking") through to beta testing with the community. The app has since been sold.',
     ],
     image: '',
     tech: ['React Native', 'Expo', 'TypeScript', 'iOS', 'Geolocation / Live Tracking', 'Push Notifications', 'Solana'],
@@ -89,8 +126,8 @@ export const projectsData: Project[] = [
       'Built for the MYRO community and brand',
     ],
     stats: [
-      { label: 'Completion', value: '85%' },
-      { label: 'Stage', value: 'Beta' },
+      { label: 'Brief', value: 'One line' },
+      { label: 'Outcome', value: 'Sold' },
     ],
   },
   {
@@ -295,13 +332,14 @@ export const projectsData: Project[] = [
     slug: 'nocturne',
     title: 'Nocturne',
     category: 'Privacy · Web3',
-    status: 'mvp',
-    tagline: 'iOS privacy wallet pushing boundaries',
+    status: 'r-and-d',
+    tagline: 'R&D: an iOS privacy wallet pushing what mobile crypto can do',
     description: 'iOS privacy wallet pushing boundaries with ZK-SNARKs, stealth addresses, TOR routing, and cross-chain bridges. React Native with hardware-backed security showcasing advanced cryptography.',
     fullDescription: [
       'Enterprise-grade iOS privacy wallet architected from scratch with cutting-edge cryptography and security features.',
       'Implemented ZK-SNARK compression for 90% cheaper transactions, stealth addresses for privacy, TOR routing for anonymity, and cross-chain bridge functionality for Solana/Midnight.',
       'Built with hardware-backed key storage, biometric authentication systems, and encrypted messaging using Signal Protocol.',
+      'Nocturne is now my R&D track: a testbed for privacy and cryptography techniques that feed back into the production products I ship.',
     ],
     image: '/nocturne-preview.png',
     tech: ['React Native', 'TypeScript', 'iOS', 'ZK-SNARKs', 'TOR', 'Signal Protocol', 'Cryptography', 'Hardware Security'],

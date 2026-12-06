@@ -38,10 +38,14 @@ export default function ProjectDetailPage() {
   }
 
   const statusColors = {
+    live: '#ff6b35',
     active: '#ff6b35',
     'in-build': '#ff6b35',
+    'r-and-d': '#ff6b35',
     mvp: '#999',
     beta: '#ff6b35',
+    delivered: '#999',
+    sold: '#999',
     sunset: '#999',
     past: '#999',
     archived: '#999',
@@ -49,6 +53,7 @@ export default function ProjectDetailPage() {
 
   const statusLabels: Record<string, string> = {
     'in-build': 'IN BUILD',
+    'r-and-d': 'R&D',
     sunset: 'SUNSET',
     past: 'PAST',
   };
