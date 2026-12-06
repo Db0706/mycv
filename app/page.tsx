@@ -640,6 +640,26 @@ export default function Portfolio() {
               </div>
             </Link>
 
+            <Link href="/projects/how-we-met" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
+                <div style={{ flex: 1 }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>How We Met</h3>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>AI-written, personalised storybooks about how a couple met. Answer a few questions, add photos, and get a designed book to read online, download, or gift. Live at foreverinpages.com.</p>
+                </div>
+                <span className="project-badge-live" style={{ textDecoration: 'none' }}>LIVE</span>
+              </div>
+            </Link>
+
+            <Link href="/projects/split-room" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
+                <div style={{ flex: 1 }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Split Room</h3>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Two screens. One way out. Cooperative two-player escape rooms for people in different places, talking over a call. Cross-play across web, iOS and Android.</p>
+                </div>
+                <span className="project-badge-live" style={{ textDecoration: 'none' }}>LIVE</span>
+              </div>
+            </Link>
+
             <Link href="/projects/litmus" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
