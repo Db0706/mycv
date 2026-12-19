@@ -337,7 +337,7 @@ export default function Portfolio() {
       <header style={{ borderBottom: '1px solid #1a1a1a', position: 'sticky', top: 0, background: 'rgba(10, 10, 10, 0.8)', backdropFilter: 'blur(12px)', zIndex: 50 }}>
         <div style={{ maxWidth: '680px', margin: '0 auto', padding: '16px 24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <a href="#" style={{ fontSize: '13px', color: '#999', letterSpacing: '0.5px' }}>// Dean Dev<sup>10</sup></a>
+            <a href="#" style={{ fontSize: '13px', color: '#999', letterSpacing: '0.5px' }}>{'// Dean Dev'}<sup>10</sup></a>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
               <nav className="desktop-nav" style={{ display: 'flex', gap: '24px' }}>
@@ -346,6 +346,7 @@ export default function Portfolio() {
                 <a href="#skills" className="nav-link">SKILLS</a>
                 <a href="#content" className="nav-link">CONTENT</a>
                 <a href="#activity" className="nav-link">ACTIVITY</a>
+                <a href="/ventures" className="nav-link">VENTURES</a>
               </nav>
 
               <button style={{ width: '36px', height: '36px', borderRadius: '50%', background: '#ff6b35', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', cursor: 'pointer' }}>
