@@ -1,8 +1,7 @@
 # Dev10 Ventures: application page
 
-Overview: `/ventures`, served at the root of **ventures.deandev10.info**.
-Application: `/ventures/apply`, served at **ventures.deandev10.info/apply**.
-(`middleware.ts` rewrites `/` and `/apply` on any `ventures.*` host.)
+Overview: **deandev10.info/ventures**. Application: **deandev10.info/ventures/apply**.
+The homepage's VENTURES tab links to the overview.
 
 Applications are **emailed to Dean**. The website stores nothing.
 
@@ -61,29 +60,7 @@ domain in Resend (Domains → Add domain, then add the DNS records it shows at
 Hostinger) and set `VENTURES_NOTIFY_FROM`, e.g.
 `Dev10 Ventures <ventures@deandev10.info>`.
 
-### 2. Subdomain
-
-The site already runs on Vercel, and deandev10.info's DNS is managed at
-Hostinger (nameservers `ns1/ns2.dns-parking.com`).
-
-1. Vercel → the mycv project → **Settings → Domains** → **Add Domain** →
-   `ventures.deandev10.info`, connected to the Production environment.
-   Vercel then shows the DNS record it needs: a CNAME for `ventures`
-   pointing at a Vercel target (copy it exactly as shown, like the one
-   already used for `www`).
-2. Hostinger hPanel → **Domains → deandev10.info → DNS / Nameservers** →
-   add a record: Type `CNAME`, Name `ventures`, Target the value from
-   Vercel, TTL default. Save.
-3. Back in Vercel, the domain turns to **Valid Configuration** once DNS
-   has spread (minutes, occasionally up to a few hours), and Vercel issues
-   the HTTPS certificate on its own.
-
-No code change is needed for the subdomain: `middleware.ts` serves the
-Ventures page at `/` for any `ventures.*` host.
-
-`www.deandev10.info/ventures` works too.
-
-### 3. Before going live, review
+### 2. Before going live, review
 
 - The privacy note on step 3 of the form says Dean deletes applications **12
   months after they're received**. That now means deleting the emails, by hand.
