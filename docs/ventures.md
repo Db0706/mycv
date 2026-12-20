@@ -67,10 +67,23 @@ shows the same message. Without `VENTURES_REVIEW_PASS` the review area returns
 
 ### 3. Subdomain
 
-1. Vercel → the mycv project → **Settings → Domains** → add
-   `ventures.deandev10.info`.
-2. At the DNS provider for deandev10.info, add the record Vercel shows
-   (normally `CNAME ventures → cname.vercel-dns.com`).
+The site already runs on Vercel, and deandev10.info's DNS is managed at
+Hostinger (nameservers `ns1/ns2.dns-parking.com`).
+
+1. Vercel → the mycv project → **Settings → Domains** → **Add Domain** →
+   `ventures.deandev10.info`, connected to the Production environment.
+   Vercel then shows the DNS record it needs: a CNAME for `ventures`
+   pointing at a Vercel target (copy it exactly as shown, like the one
+   already used for `www`).
+2. Hostinger hPanel → **Domains → deandev10.info → DNS / Nameservers** →
+   add a record: Type `CNAME`, Name `ventures`, Target the value from
+   Vercel, TTL default. Save.
+3. Back in Vercel, the domain turns to **Valid Configuration** once DNS
+   has spread (minutes, occasionally up to a few hours), and Vercel issues
+   the HTTPS certificate on its own.
+
+No code change is needed for the subdomain: `middleware.ts` serves the
+Ventures page at `/` for any `ventures.*` host.
 
 `www.deandev10.info/ventures` works too.
 
