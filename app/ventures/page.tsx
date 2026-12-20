@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SHARE_IMAGE, ventureLinks, ventureOrigin } from '@/lib/ventures/links';
+import { SHARE_IMAGE, VENTURE_LINKS as links, VENTURES_URL } from '@/lib/ventures/links';
 import { Dev10, Shell } from './chrome';
 import styles from './ventures.module.css';
 
@@ -8,20 +8,14 @@ const DESCRIPTION =
   'Dev10 Studios partners with people who can reach customers and want to run a consumer app business. We lead the build, you lead growth. Proposed 50/50 profit split, no upfront development fee for selected partnerships.';
 const SHARE_DESCRIPTION = 'You bring the market. We build the app. A venture partnership programme from Dev10 Studios.';
 
-export async function generateMetadata(): Promise<Metadata> {
-  // Share links point at the address being viewed, so they keep working
-  // whether people use www.deandev10.info/ventures or the subdomain.
-  const origin = await ventureOrigin();
-  const url = origin.includes('ventures.') ? `${origin}/` : `${origin}/ventures`;
-  return {
-    metadataBase: new URL(origin),
-    title: TITLE,
-    description: DESCRIPTION,
-    openGraph: { title: 'Dev10 Ventures', description: SHARE_DESCRIPTION, url, siteName: 'Dev10 Studios', type: 'website', images: [SHARE_IMAGE] },
-    twitter: { card: 'summary_large_image', title: 'Dev10 Ventures', description: SHARE_DESCRIPTION, images: [SHARE_IMAGE.url] },
-    alternates: { canonical: url },
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(VENTURES_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { title: 'Dev10 Ventures', description: SHARE_DESCRIPTION, url: VENTURES_URL, siteName: 'Dev10 Studios', type: 'website', images: [SHARE_IMAGE] },
+  twitter: { card: 'summary_large_image', title: 'Dev10 Ventures', description: SHARE_DESCRIPTION, images: [SHARE_IMAGE.url] },
+  alternates: { canonical: VENTURES_URL },
+};
 
 const LOOK_FOR = [
   {
@@ -45,8 +39,7 @@ const PROCESS = [
   { title: 'Agree and build', body: 'Ownership, costs and responsibilities are agreed by both sides. Then we build and launch together.' },
 ];
 
-export default async function VenturesPage() {
-  const links = await ventureLinks();
+export default function VenturesPage() {
 
   const nav = (
     <nav aria-label="Main" className={styles.nav}>

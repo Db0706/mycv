@@ -9,12 +9,6 @@ export default function Portfolio() {
   const [githubData, setGithubData] = useState<GitHubStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // The Ventures section used to live on this page at #ventures. Old links to
-  // it go to the Ventures page instead.
-  useEffect(() => {
-    if (window.location.hash.toLowerCase() === '#ventures') window.location.replace('/ventures');
-  }, []);
-
   useEffect(() => {
     // Fetch live GitHub data
     const loadGitHubData = async () => {
