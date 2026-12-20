@@ -224,7 +224,7 @@ export default function ApplicationForm() {
               <path d="M20 6 9 17l-5-5" />
             </svg>
           </div>
-          <h3>Application received.</h3>
+          <h2>Application received.</h2>
           <p>We’ll review it and get in touch if there’s a fit.</p>
         </div>
       </div>
@@ -312,9 +312,9 @@ export default function ApplicationForm() {
           </div>
         )}
 
-        <h3 id={TITLE_ID} tabIndex={-1} className={styles.stepTitle}>
+        <h2 id={TITLE_ID} tabIndex={-1} className={styles.stepTitle}>
           {current.title}
-        </h3>
+        </h2>
 
         <div className={styles.fields}>
           {step === 0 && (

@@ -1,14 +1,16 @@
 # Dev10 Ventures: application page
 
-Public page: `/ventures`, also served at the root of **ventures.deandev10.info**
-(middleware rewrites `/` to `/ventures` on any `ventures.*` host).
+Overview: `/ventures`, served at the root of **ventures.deandev10.info**.
+Application: `/ventures/apply`, served at **ventures.deandev10.info/apply**.
+(`middleware.ts` rewrites `/` and `/apply` on any `ventures.*` host.)
 
 Applications are **emailed to Dean**. The website stores nothing.
 
 ## How it works
 
-- `app/ventures/page.tsx`: the pitch, "what makes a strong application", the
-  terms, then the form.
+- `app/ventures/page.tsx`: the overview (the model, what we look for,
+  process, terms). `app/ventures/apply/page.tsx`: the application page.
+  `app/ventures/chrome.tsx`: shared header and footer.
 - `app/ventures/ApplicationForm.tsx`: the three-step form. Answers are kept in
   the applicant's browser tab (sessionStorage) until the application is sent,
   so a reload or a failed send loses nothing.
