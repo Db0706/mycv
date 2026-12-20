@@ -1,14 +1,22 @@
 import type { Metadata } from 'next';
-import { ventureLinks } from '@/lib/ventures/links';
+import { SHARE_IMAGE, ventureLinks, ventureOrigin } from '@/lib/ventures/links';
 import ApplicationForm from '../ApplicationFormLoader';
 import { CONTACT, Shell } from '../chrome';
 import styles from '../ventures.module.css';
 
-export const metadata: Metadata = {
-  title: 'Apply to partner · Dev10 Ventures',
-  description: 'Apply to partner with Dev10 Studios. Three short steps, about ten minutes.',
-  alternates: { canonical: 'https://ventures.deandev10.info/apply' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const origin = await ventureOrigin();
+  const url = origin.includes('ventures.') ? `${origin}/apply` : `${origin}/ventures/apply`;
+  const description = 'Apply to partner with Dev10 Studios. Three short steps, about ten minutes.';
+  return {
+    metadataBase: new URL(origin),
+    title: 'Apply to partner · Dev10 Ventures',
+    description,
+    openGraph: { title: 'Apply to partner · Dev10 Ventures', description, url, siteName: 'Dev10 Studios', type: 'website', images: [SHARE_IMAGE] },
+    twitter: { card: 'summary_large_image', title: 'Apply to partner · Dev10 Ventures', description, images: [SHARE_IMAGE.url] },
+    alternates: { canonical: url },
+  };
+}
 
 export default async function ApplyPage() {
   const links = await ventureLinks();
