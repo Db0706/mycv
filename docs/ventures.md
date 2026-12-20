@@ -3,69 +3,63 @@
 Public page: `/ventures`, also served at the root of **ventures.deandev10.info**
 (middleware rewrites `/` to `/ventures` on any `ventures.*` host).
 
-Private review: `/ventures/review` (password protected).
+Applications are **emailed to Dean**. The website stores nothing.
 
 ## How it works
 
-| Piece | Where |
-| --- | --- |
-| Pitch, terms and 3-step form | `app/ventures/page.tsx`, `app/ventures/ApplicationForm.tsx` |
-| Fields, limits, validation, normalisation (shared by browser and server) | `lib/ventures/fields.ts` |
-| Submit API | `app/api/ventures/apply/route.ts` |
-| Storage (Supabase, or a local JSON file in development) | `lib/ventures/store.ts` |
-| Optional email notification (Resend) | `lib/ventures/notify.ts` |
-| Review page and status buttons | `app/ventures/review/page.tsx`, `app/api/ventures/review/status/route.ts` |
-| Subdomain rewrite and review password | `middleware.ts` |
-| Database table | `supabase/migrations/20261219000000_venture_applications.sql` |
-
-- **Duplicates:** the browser creates one ID (`client_key`) per application and
-  sends it with every attempt. The table has a unique constraint on it, and the
-  API returns the stored application for a repeat, so a double tap or a retry
-  after a dropped connection can't create a second row.
-- **Spam:** a hidden honeypot field, a 5-second minimum fill time, and at most 5
-  applications per IP per hour (IPs are stored only as a salted SHA-256 hash).
-  Bots that trip the first two get a normal-looking success and nothing is saved.
-- **Privacy:** the table has row-level security on, no policies, and no grants
-  to the public API roles, so only the server (service-role key) can read it.
-  The site has no analytics. Server logs record only application IDs and error
-  codes, never answers. The notification email contains only the ID and a link.
-  Answers are kept in the applicant's own browser tab (`sessionStorage`) until
-  they submit, so a reload or failed submission doesn't lose them.
-- **Notifications:** sent after the application is saved. If sending fails, the
-  application stays saved, it's marked "email failed" on the review page, and a
-  warning appears at the top of that page.
+- `app/ventures/page.tsx`: the pitch, "what makes a strong application", the
+  terms, then the form.
+- `app/ventures/ApplicationForm.tsx`: the three-step form. Answers are kept in
+  the applicant's browser tab (sessionStorage) until the application is sent,
+  so a reload or a failed send loses nothing.
+- `lib/ventures/fields.ts`: questions, limits, validation and clean-up, shared
+  by the form and the server.
+- `app/api/ventures/apply/route.ts`: checks and cleans the answers again, then
+  sends them as one email through Resend (`lib/ventures/email.ts`). The
+  email's reply-to is the applicant, so replying goes straight to them.
+- **Spam:** a hidden field bots fill in, a 5-second minimum fill time, and at
+  most 5 applications an hour from one connection. Bots get a fake success and
+  no email is sent. Because nothing is stored, the hourly limit is kept in
+  server memory only, so it resets when the site redeploys or Vercel starts a
+  new server instance.
+- **Duplicates:** each application carries a browser-made key. A retry of the
+  same application (double tap, lost response) returns success without a
+  second email, and the same key is sent to Resend as an idempotency key as a
+  backstop.
+- **If the email can't be sent**, the applicant sees an error and their
+  answers stay in the form so they can try again. Nothing is lost silently.
+- **Logs** hold only status codes and the email provider's error status, never
+  answers.
 
 ## Launch setup
 
-### 1. Database (Supabase)
+### 1. Email (Resend)
 
-1. Create a Supabase project (or reuse one), ideally in the EU/UK region.
-2. Open **SQL Editor**, paste the whole of
-   `supabase/migrations/20261219000000_venture_applications.sql` and run it.
-   (Or, with the CLI linked to the project: `supabase db push`.)
-3. From **Project Settings → API**, copy the project URL and the
-   **service_role** key.
+1. Sign up at resend.com **with the email address you want applications sent
+   to** (the free plan allows 100 emails a day).
+2. In Resend, go to **API Keys → Create API key** (permission: Sending access)
+   and copy the key.
+3. In Vercel → the mycv project → **Settings → Environment Variables**, add for
+   Production:
 
-### 2. Vercel environment variables (Production)
+   | Name | Value |
+   | --- | --- |
+   | `RESEND_API_KEY` | the key from step 2 |
+   | `VENTURES_NOTIFY_TO` | the email address you signed up to Resend with |
 
-| Name | Required | Value |
-| --- | --- | --- |
-| `SUPABASE_URL` | yes | Project URL, e.g. `https://abcd.supabase.co` |
-| `SUPABASE_SERVICE_ROLE_KEY` | yes | service_role key (server only) |
-| `VENTURES_REVIEW_PASS` | yes | A long password for the review page |
-| `VENTURES_IP_SALT` | no | Any random string (defaults to the service key) |
-| `RESEND_API_KEY` | no | Resend API key, to get an email per application |
-| `VENTURES_NOTIFY_TO` | no | Where to send it, e.g. `contact@deandev10.info` |
-| `VENTURES_NOTIFY_FROM` | with Resend | Sender on a Resend-verified domain |
-| `VENTURES_REVIEW_ORIGIN` | no | `https://ventures.deandev10.info` (link in the email) |
+4. Redeploy (Deployments → the latest → Redeploy) so the settings take effect.
 
-Without the two Supabase variables, the form shows "Applications are
-temporarily unavailable" (the answers stay in the browser), the API returns
-503, the server log says which variables are missing, and the review page
-shows the same message. Without `VENTURES_REVIEW_PASS` the review area returns
-503 and stays closed.
+Until both are set, the form tells applicants that applications are
+temporarily unavailable, and keeps their answers in their browser.
 
-### 3. Subdomain
+Without `VENTURES_NOTIFY_FROM`, emails come from Resend's shared sender
+(`onboarding@resend.dev`), which can only deliver to the Resend account's own
+address. To send to a different address, or from `@deandev10.info`, verify the
+domain in Resend (Domains → Add domain, then add the DNS records it shows at
+Hostinger) and set `VENTURES_NOTIFY_FROM`, e.g.
+`Dev10 Ventures <ventures@deandev10.info>`.
+
+### 2. Subdomain
 
 The site already runs on Vercel, and deandev10.info's DNS is managed at
 Hostinger (nameservers `ns1/ns2.dns-parking.com`).
@@ -87,46 +81,19 @@ Ventures page at `/` for any `ventures.*` host.
 
 `www.deandev10.info/ventures` works too.
 
-### 4. Before going live, review
+### 3. Before going live, review
 
-- The privacy note on step 3 of the form says applications are **deleted 12
-  months after they're received**. Nothing deletes them automatically yet:
-  either change that sentence or run this in the Supabase SQL editor
-  periodically (or as a scheduled job):
-
-  ```sql
-  delete from public.venture_applications where created_at < now() - interval '12 months';
-  ```
+- The privacy note on step 3 of the form says Dean deletes applications **12
+  months after they're received**. That now means deleting the emails, by hand.
+  Resend also keeps a log of sent emails for a short time on its side.
 - The privacy note names Dean at Dev10 Studios as the reader and
   contact@deandev10.info for access, correction and deletion requests. The
   site has no general privacy policy (the existing ones only cover My
   Routine), so this short note is the applicant's privacy notice.
 - The proof example on the page (the dog groomers' community) is illustrative.
 
-## Reviewing applications
-
-Open `https://ventures.deandev10.info/ventures/review`, enter any username and
-the `VENTURES_REVIEW_PASS` password. Filter by New, Shortlist or Pass, and use
-the buttons on each application to change its status. The review rubric is at
-the top of the page. The same data is in Supabase → Table Editor →
-`venture_applications` if you ever need it.
-
 ## Local development
 
-```bash
-npm run dev
-```
-
-With no Supabase variables, applications are written to
-`.data/venture-applications.json` (git-ignored). That fallback is refused in
-production. Set `VENTURES_REVIEW_PASS` in `.env.local` to open the review page.
-
-To develop against a real local database instead (needs Docker):
-
-```bash
-supabase start
-```
-
-Then put the printed API URL and service_role key in `.env.local` as
-`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. This project's local Supabase
-uses ports 546xx so it doesn't clash with other projects.
+Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and
+`VENTURES_NOTIFY_TO` to test real sends. Without them the form shows the
+"temporarily unavailable" message, which is also a useful test.

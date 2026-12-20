@@ -192,7 +192,7 @@ export default function ApplicationForm() {
       } else if (res.status === 503) {
         failure = `Applications are temporarily unavailable. Your answers are saved in this browser, so try again later or email ${CONTACT}.`;
       } else {
-        failure = 'We couldn’t save your application. Your answers are still here, so please try again.';
+        failure = 'We couldn’t send your application. Your answers are still here, so please try again.';
       }
     } catch {
       failure = 'We couldn’t reach the server. Check your connection and try again. Your answers are still here.';
@@ -363,10 +363,11 @@ export default function ApplicationForm() {
               </div>
 
               <p className={styles.privacy}>
-                <strong>Your privacy:</strong> Dean at Dev10 Studios reads your application only to assess a possible
-                partnership. It’s stored privately with our hosting and database providers, is never shared or used for
-                marketing, and isn’t tracked by analytics. We keep a one-way hash of your IP address to stop spam. We
-                delete applications 12 months after they’re received. To see, correct or delete yours, email{' '}
+                <strong>Your privacy:</strong> Your application is emailed to Dean at Dev10 Studios, who reads it only to
+                assess a possible partnership. This website doesn’t store it, and it’s never shared, used for marketing or
+                tracked by analytics. It passes through our hosting and email providers on the way, and your IP address is used briefly to stop
+                spam but isn’t kept. Dean deletes applications
+                12 months after they’re received. To see, correct or delete yours, email{' '}
                 <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
               </p>
             </>

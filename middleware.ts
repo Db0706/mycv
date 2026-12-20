@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 export const config = {
-  matcher: ['/', '/prep', '/prep.html', '/ventures/review', '/ventures/review/:path*', '/api/ventures/review/:path*'],
+  matcher: ['/', '/prep', '/prep.html'],
 };
 
 function basicAuthPassword(req: NextRequest): string | null {
@@ -12,14 +12,6 @@ function basicAuthPassword(req: NextRequest): string | null {
   } catch {
     return null;
   }
-}
-
-function safeEqual(a: string, b: string): boolean {
-  let diff = a.length ^ b.length;
-  for (let i = 0; i < Math.max(a.length, b.length); i++) {
-    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
-  }
-  return diff === 0;
 }
 
 function challenge(realm: string) {
@@ -41,25 +33,6 @@ export function middleware(req: NextRequest) {
       return NextResponse.rewrite(url);
     }
     return NextResponse.next();
-  }
-
-  // Private review area for venture applications. Any username works; the
-  // password comes from VENTURES_REVIEW_PASS, and there is deliberately no
-  // default, so the area stays closed until it's set.
-  if (pathname.startsWith('/ventures/review') || pathname.startsWith('/api/ventures/review')) {
-    const expected = process.env.VENTURES_REVIEW_PASS;
-    if (!expected) {
-      return new NextResponse('Review area not configured: set VENTURES_REVIEW_PASS.', {
-        status: 503,
-        headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
-      });
-    }
-    const pass = basicAuthPassword(req);
-    if (pass === null || !safeEqual(pass, expected)) return challenge('ventures-review');
-    const res = NextResponse.next();
-    res.headers.set('X-Robots-Tag', 'noindex, nofollow');
-    res.headers.set('Cache-Control', 'no-store');
-    return res;
   }
 
   // Password-gates the interview prep page. Any username works; the password
