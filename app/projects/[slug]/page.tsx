@@ -4,6 +4,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { getProjectBySlug } from '@/lib/projects-data';
 import { ArrowLeft, ExternalLink, Code, Share2, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
 
 export default function ProjectDetailPage() {
@@ -109,7 +110,7 @@ export default function ProjectDetailPage() {
       <header style={{ borderBottom: '1px solid #1a1a1a', position: 'sticky', top: 0, background: 'rgba(10, 10, 10, 0.8)', backdropFilter: 'blur(12px)', zIndex: 50 }}>
         <div style={{ maxWidth: '680px', margin: '0 auto', padding: '16px 24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <a href="/" style={{ fontSize: '13px', color: '#999', letterSpacing: '0.5px', textDecoration: 'none' }}>// Dean Dev<sup>10</sup></a>
+            <Link href="/" style={{ fontSize: '13px', color: '#999', letterSpacing: '0.5px', textDecoration: 'none' }}>{'// Dean Dev'}<sup>10</sup></Link>
 
             <button onClick={() => router.back()} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#1a1a1a', padding: '8px 16px', borderRadius: '8px', fontSize: '13px', color: '#e5e5e5', border: '1px solid #262626', cursor: 'pointer', transition: 'all 0.2s' }}>
               <ArrowLeft size={16} />

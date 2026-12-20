@@ -118,8 +118,8 @@ export async function GET() {
 
     // Flatten weeks into days
     const contributions: ContributionDay[] = [];
-    calendar.weeks.forEach((week: any) => {
-      week.contributionDays.forEach((day: any) => {
+    calendar.weeks.forEach((week: { contributionDays: { date: string; contributionCount: number; contributionLevel: string }[] }) => {
+      week.contributionDays.forEach((day) => {
         // Map GitHub's contribution level to 0-4
         let level: 0 | 1 | 2 | 3 | 4;
         switch (day.contributionLevel) {
