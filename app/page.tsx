@@ -225,32 +225,6 @@ export default function Portfolio() {
           border-color: #262626;
         }
 
-        .ventures-card {
-          background: #0f0f0f;
-          border: 1px solid #262626;
-          border-top: 2px solid #ff6b35;
-          border-radius: 12px;
-          padding: 32px;
-        }
-
-        .ventures-cta {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          background: #ff6b35;
-          color: white;
-          padding: 12px 22px;
-          border-radius: 8px;
-          font-size: 15px;
-          font-weight: 600;
-          text-decoration: none;
-          transition: transform 0.2s;
-        }
-
-        .ventures-cta:hover {
-          transform: translateY(-1px);
-        }
-
         .nav-link {
           color: #999;
           font-size: 13px;
@@ -317,15 +291,6 @@ export default function Portfolio() {
             padding: 20px !important;
           }
 
-          .ventures-card {
-            padding: 24px 20px !important;
-          }
-
-          .ventures-cta {
-            width: 100%;
-            justify-content: center;
-          }
-
           .project-item {
             padding: 16px !important;
           }
@@ -381,7 +346,7 @@ export default function Portfolio() {
                 <a href="#skills" className="nav-link">SKILLS</a>
                 <a href="#content" className="nav-link">CONTENT</a>
                 <a href="#activity" className="nav-link">ACTIVITY</a>
-                <a href="#ventures" className="nav-link">VENTURES</a>
+                <Link href="/ventures" className="nav-link">VENTURES</Link>
               </nav>
 
               <button style={{ width: '36px', height: '36px', borderRadius: '50%', background: '#ff6b35', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', cursor: 'pointer' }}>
@@ -545,41 +510,6 @@ export default function Portfolio() {
               </ul>
             </div>
 
-          </div>
-        </section>
-
-        {/* Dev10 Ventures */}
-        <section id="ventures" style={{ marginBottom: '120px', scrollMarginTop: '80px' }}>
-          <div className="ventures-card">
-            <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#ff6b35', fontWeight: 600, margin: '0 0 16px' }}>
-              Dev10 Ventures <span style={{ color: '#666', fontWeight: 500 }}>· the venture arm of Dev10 Studios</span>
-            </p>
-            <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#e5e5e5', lineHeight: 1.2, margin: '0 0 12px' }}>
-              You bring the market. <span style={{ color: '#ff6b35' }}>We build the app.</span>
-            </h2>
-            <p style={{ fontSize: '15px', color: '#999', lineHeight: 1.7, margin: '0 0 24px' }}>
-              Not a contract, a partnership. If you can reach paying customers and want to run a consumer app business, Dev10 leads the product and engineering while you lead growth and operations.
-            </p>
-
-            <div className="focus-grid-mobile" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '28px' }}>
-              {[
-                { label: 'You', text: 'Bring the opportunity, prove demand, lead distribution and run the business.' },
-                { label: 'Dev10', text: 'Leads product design and engineering, and builds and launches the app with you.' },
-                { label: 'The deal', text: 'A proposed 50/50 profit split after agreed costs. No upfront development fee for selected partnerships.' },
-              ].map((item) => (
-                <div key={item.label} style={{ background: '#0a0a0a', border: '1px solid #1a1a1a', borderRadius: '8px', padding: '16px' }}>
-                  <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#ff6b35', fontWeight: 600, margin: '0 0 8px' }}>{item.label}</p>
-                  <p style={{ fontSize: '13px', color: '#999', lineHeight: 1.6, margin: 0 }}>{item.text}</p>
-                </div>
-              ))}
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-              <Link href="/ventures" className="ventures-cta">
-                Apply to partner <span aria-hidden="true">→</span>
-              </Link>
-              <span style={{ fontSize: '13px', color: '#666' }}>Solo operators and teams. Applications are always open.</span>
-            </div>
           </div>
         </section>
 
