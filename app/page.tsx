@@ -353,38 +353,6 @@ export default function Portfolio() {
           color: #3a3a3a;
         }
 
-        .stat-strip {
-          border-top: 1px solid #1a1a1a;
-          border-bottom: 1px solid #1a1a1a;
-          padding-top: 36px;
-          padding-bottom: 36px;
-          margin-bottom: 80px;
-          background: #0c0c0e;
-        }
-
-        .stat-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 28px 40px;
-        }
-
-        .stat-num {
-          font-size: clamp(30px, 3.4vw, 44px);
-          font-weight: 700;
-          color: #ff6b35;
-          margin: 0;
-          letter-spacing: -0.02em;
-          font-variant-numeric: tabular-nums;
-        }
-
-        .stat-label {
-          font-size: 12px;
-          text-transform: uppercase;
-          letter-spacing: 0.14em;
-          color: #777;
-          margin: 6px 0 0;
-        }
-
         .contact-pill {
           font-family: var(--font-geist-mono), ui-monospace, monospace;
           font-size: 12px;
@@ -448,10 +416,6 @@ export default function Portfolio() {
         }
 
         @media (min-width: 700px) {
-          .stat-grid {
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-          }
-
           .footer-grid {
             grid-template-columns: 2fr 1fr 1fr;
           }
@@ -778,34 +742,10 @@ export default function Portfolio() {
               <span>/</span>
               <a href="https://github.com/DB0706" target="_blank">GITHUB</a>
             </div>
-          </div>
-        </section>
 
-        {/* Stats strip */}
-        <section className="band stat-strip" aria-label="Track record">
-          <div className="stat-grid">
-            <div>
-              <p className="stat-num mono">40k+</p>
-              <p className="stat-label">users across apps I&apos;ve built</p>
-            </div>
-            <div>
-              <p className="stat-num mono">2M+</p>
-              <p className="stat-label">games played on my platforms</p>
-            </div>
-            <div>
-              <p className="stat-num mono">13</p>
-              <p className="stat-label">products designed &amp; built</p>
-            </div>
-            <div>
-              <p className="stat-num mono">8 wks</p>
-              <p className="stat-label">fastest blank repo to launched V1</p>
-            </div>
-            {(isLoading || githubData) && (
-              <div>
-                <p className="stat-num mono">{isLoading ? '\u2026' : `${githubData?.totalContributions}+`}</p>
-                <p className="stat-label">commits, last 12 months</p>
-              </div>
-            )}
+            <p style={{ fontSize: '13px', color: '#666', margin: '28px 0 0' }}>
+              40k+ app users &middot; 2M+ games played across my builds
+            </p>
           </div>
         </section>
 
