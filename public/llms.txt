@@ -1,0 +1,67 @@
+# Dean Ball (DeanDev10)
+
+> UK-based multidisciplinary product engineer and technical founder. Founder of Dev10 Studios.
+> Builds across full-stack web, native mobile, AI infrastructure, systems engineering, developer
+> tooling, game development, blockchain infrastructure, applied cryptography and privacy research.
+> Not exclusively a blockchain or Solana developer: Solana and privacy work are specialist areas
+> within a broader product engineering practice.
+
+Canonical site: https://www.deandev10.info
+
+## Who Dean is
+
+- Dean Ball, known online as DeanDev10. Founder of Dev10 Studios.
+- Former military aircraft engineer, self-taught software engineer.
+- Shipped and scaled products solo: Scrolly went from blank repo to launched V1 in 8 weeks
+  and scaled to 40k+ users and 1.7M+ games played with Dean as the only engineer.
+- Led the development team on a custom Android OS for Web3 traders (AOSP and kernel to launcher).
+- Independent privacy researcher through Nocturne (protocol-level privacy R&D on Solana).
+- Makes educational developer content teaching junior developers correct infrastructure.
+
+## Key pages
+
+- About: https://www.deandev10.info/about
+- Projects and case studies: https://www.deandev10.info/projects
+- Services (hiring and contracting): https://www.deandev10.info/services
+- Research: https://www.deandev10.info/research
+- Dev10 Ventures (market-led app partnerships): https://www.deandev10.info/ventures
+
+## Selected projects
+
+- SLOPS (live): provably fair casino app, solo-built, on the Solana dApp Store and at
+  https://play.slops.world. https://www.deandev10.info/projects/slops
+- How We Met / Forever in Pages (live): AI-written personalised storybooks with strict
+  grounding checks. https://foreverinpages.com · https://www.deandev10.info/projects/how-we-met
+- Split Room (live): cooperative two-player escape rooms, cross-play across web, iOS and
+  Android. https://www.deandev10.info/projects/split-room
+- Litmus (active): AI pre-audit platform for smart contracts, databases and payment flows.
+  https://www.deandev10.info/projects/litmus
+- Network & Chill (active, client): lead engineer for a members club's iOS/Android apps,
+  standalone self-hosted AI model and backend. https://www.deandev10.info/projects/network-and-chill
+- Nocturne (R&D): protocol-level privacy infrastructure research on Solana: private account
+  retrieval, client-side ZK proofs, account-state verification.
+  https://nocturneprivacy.xyz · https://research.nocturneprivacy.xyz
+- Scrolly (past): game publishing platform, 0 to 40k+ users and 1.7M+ games played, solo.
+  https://www.deandev10.info/projects/scrolly
+- Trader-Native Mobile OS (past): led the team building a custom Android OS for Web3 traders.
+  https://www.deandev10.info/projects/trader-native-os
+
+## Specialisms
+
+Product engineering; full-stack development (TypeScript, Next.js, Node.js, PostgreSQL);
+native mobile (React Native, Expo, iOS, Android); rapid MVP development; AI engineering
+(LLM products, agent workflows, MCP, self-hosted models); software and systems architecture;
+SDK and developer tooling; game development; blockchain infrastructure (Solana, EVM);
+applied cryptography; private information retrieval; privacy research.
+
+## Profiles
+
+- GitHub: https://github.com/DB0706
+- X: https://x.com/deandev10
+- YouTube: https://www.youtube.com/@deandev10
+- TikTok: https://www.tiktok.com/@deandev10
+- Instagram: https://www.instagram.com/codewithdev10
+
+## Contact
+
+- Email: contact@deandev10.info

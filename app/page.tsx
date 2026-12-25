@@ -341,11 +341,11 @@ export default function Portfolio() {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
               <nav className="desktop-nav" style={{ display: 'flex', gap: '24px' }}>
-                <a href="#focus" className="nav-link">FOCUS</a>
+                <Link href="/about" className="nav-link">ABOUT</Link>
+                <Link href="/services" className="nav-link">SERVICES</Link>
                 <a href="#projects" className="nav-link">PROJECTS</a>
-                <a href="#skills" className="nav-link">SKILLS</a>
+                <Link href="/research" className="nav-link">RESEARCH</Link>
                 <a href="#content" className="nav-link">CONTENT</a>
-                <a href="#activity" className="nav-link">ACTIVITY</a>
                 <Link href="/ventures" className="nav-link">VENTURES</Link>
               </nav>
 
@@ -366,7 +366,7 @@ export default function Portfolio() {
         {/* Hero */}
         <section style={{ marginBottom: '40px' }}>
           <div style={{ marginBottom: '40px' }}>
-            <Image src="/zebu-day1-080.JPEG" alt="Dean Ball speaking on stage" width={680} height={400} style={{ borderRadius: '16px', cursor: 'pointer', objectFit: 'cover', width: '100%', height: 'auto' }} />
+            <Image src="/zebu-day1-080.JPEG" alt="Dean Ball speaking on stage at a Superteam UK x Solana ecosystem event" width={680} height={400} priority sizes="(max-width: 768px) 100vw, 680px" style={{ borderRadius: '16px', cursor: 'pointer', objectFit: 'cover', width: '100%', height: 'auto' }} />
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
@@ -746,10 +746,16 @@ export default function Portfolio() {
             </Link>
           </div>
 
-          <a href="https://github.com/DB0706" target="_blank" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '24px', fontSize: '14px', color: '#999', textDecoration: 'none', transition: 'color 0.2s' }}>
-            View GitHub
-            <span>→</span>
-          </a>
+          <div style={{ display: 'flex', gap: '24px', marginTop: '24px', flexWrap: 'wrap' }}>
+            <Link href="/projects" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: '#999', textDecoration: 'none', transition: 'color 0.2s' }}>
+              All projects &amp; case studies
+              <span>→</span>
+            </Link>
+            <a href="https://github.com/DB0706" target="_blank" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: '#999', textDecoration: 'none', transition: 'color 0.2s' }}>
+              View GitHub
+              <span>→</span>
+            </a>
+          </div>
         </section>
       </main>
 
