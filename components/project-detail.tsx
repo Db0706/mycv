@@ -143,12 +143,12 @@ export default function ProjectDetail({ project }: { project: Project }) {
         </p>
 
         {/* Links */}
-        {(project.liveUrl || project.githubUrl || project.twitterUrl) && (
+        {(project.liveUrl || project.githubUrl || project.twitterUrl || project.extraLinks) && (
           <div style={{ display: 'flex', gap: '12px', marginBottom: '48px', flexWrap: 'wrap' }}>
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#ff6b35', color: 'white', padding: '12px 24px', borderRadius: '8px', fontSize: '14px', fontWeight: 500, textDecoration: 'none', transition: 'all 0.2s' }}>
                 <ExternalLink size={16} />
-                Visit Live Site
+                {project.liveLabel || 'Visit Live Site'}
               </a>
             )}
             {project.githubUrl && (
@@ -163,6 +163,12 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 Follow Updates
               </a>
             )}
+            {project.extraLinks?.map((link) => (
+              <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#1a1a1a', color: '#e5e5e5', padding: '12px 24px', borderRadius: '8px', fontSize: '14px', border: '1px solid #262626', textDecoration: 'none', transition: 'all 0.2s' }}>
+                <ExternalLink size={16} />
+                {link.label}
+              </a>
+            ))}
           </div>
         )}
 

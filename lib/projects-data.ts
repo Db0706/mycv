@@ -15,8 +15,13 @@ export type Project = {
     value: string;
   }[];
   liveUrl?: string;
+  liveLabel?: string;
   githubUrl?: string;
   twitterUrl?: string;
+  extraLinks?: {
+    label: string;
+    url: string;
+  }[];
 };
 
 export const projectsData: Project[] = [
@@ -396,6 +401,9 @@ export const projectsData: Project[] = [
       'On the verification side, it can detect account-state manipulation that would pass an isolated LtHash consistency check, by adding a positional authentication mechanism, and it can verify account-state changes without the verifier having to rebuild the whole account-state tree.',
     ],
     image: '',
+    liveUrl: 'https://research.nocturneprivacy.xyz',
+    liveLabel: 'Visit Research Site',
+    extraLinks: [{ label: 'nocturneprivacy.xyz', url: 'https://nocturneprivacy.xyz' }],
     tech: ['Solana', 'Rust', 'Zero-Knowledge Proofs', 'Private Information Retrieval', 'LtHash', 'Merkle Authentication', 'Applied Cryptography'],
     features: [
       'Private retrieval of account data and its authentication witness in one query',
