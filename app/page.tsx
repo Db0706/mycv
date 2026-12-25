@@ -95,7 +95,7 @@ export default function Portfolio() {
     <>
       <style jsx global>{`
         * {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+          font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           box-sizing: border-box;
         }
 
@@ -235,6 +235,241 @@ export default function Portfolio() {
           color: #e5e5e5;
         }
 
+        /* Design system */
+        .mono {
+          font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        .kicker {
+          font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 12px;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #ff6b35;
+          margin: 0;
+        }
+
+        .h2-xl {
+          font-size: clamp(30px, 3.6vw, 42px);
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          line-height: 1.1;
+          color: #e5e5e5;
+          margin: 10px 0 28px;
+        }
+
+        .hero-h1 {
+          font-size: clamp(44px, 6.5vw, 76px);
+          font-weight: 800;
+          letter-spacing: -0.035em;
+          line-height: 1.02;
+          color: #f5f5f3;
+          margin: 0;
+        }
+
+        .hero-grid::before {
+          content: '';
+          position: absolute;
+          top: -200px;
+          left: -160px;
+          width: 720px;
+          height: 720px;
+          background: radial-gradient(circle, rgba(255, 107, 53, 0.13), transparent 65%);
+          pointer-events: none;
+          z-index: 0;
+        }
+
+        .hero-grid > * {
+          position: relative;
+          z-index: 1;
+        }
+
+        .hero-photo {
+          border-radius: 16px;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          box-shadow: 0 24px 90px rgba(255, 107, 53, 0.12), 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: #ff6b35;
+          color: #16100b;
+          font-weight: 650;
+          font-size: 15px;
+          padding: 13px 26px;
+          border-radius: 10px;
+          text-decoration: none;
+          box-shadow: 0 6px 24px rgba(255, 107, 53, 0.25);
+          transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-primary:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 10px 32px rgba(255, 107, 53, 0.35);
+        }
+
+        .btn-ghost {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e5e5;
+          font-weight: 650;
+          font-size: 15px;
+          padding: 13px 26px;
+          border-radius: 10px;
+          text-decoration: none;
+          border: 1px solid #2c2c2c;
+          transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .btn-ghost:hover {
+          border-color: #4a4a4a;
+          background: rgba(255, 255, 255, 0.03);
+        }
+
+        .social-row {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 11px;
+          letter-spacing: 0.12em;
+          flex-wrap: wrap;
+        }
+
+        .social-row a {
+          color: #8a8a8a;
+          text-decoration: none;
+          transition: color 0.15s ease;
+        }
+
+        .social-row a:hover {
+          color: #ff6b35;
+        }
+
+        .social-row span {
+          color: #3a3a3a;
+        }
+
+        .stat-strip {
+          border-top: 1px solid #1a1a1a;
+          border-bottom: 1px solid #1a1a1a;
+          padding-top: 36px;
+          padding-bottom: 36px;
+          margin-bottom: 80px;
+          background: #0c0c0e;
+        }
+
+        .stat-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 28px 40px;
+        }
+
+        .stat-num {
+          font-size: clamp(30px, 3.4vw, 44px);
+          font-weight: 700;
+          color: #ff6b35;
+          margin: 0;
+          letter-spacing: -0.02em;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .stat-label {
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.14em;
+          color: #777;
+          margin: 6px 0 0;
+        }
+
+        .contact-pill {
+          font-family: var(--font-geist-mono), ui-monospace, monospace;
+          font-size: 12px;
+          letter-spacing: 0.1em;
+          background: #ff6b35;
+          color: #16100b;
+          font-weight: 700;
+          padding: 9px 18px;
+          border-radius: 999px;
+          text-decoration: none;
+          transition: transform 0.15s ease, box-shadow 0.15s ease;
+          white-space: nowrap;
+        }
+
+        .contact-pill:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .nav-link {
+          font-family: var(--font-geist-mono), ui-monospace, monospace;
+          font-size: 12px;
+          letter-spacing: 0.08em;
+        }
+
+        .focus-card,
+        .project-item,
+        .activity-item,
+        .pcard,
+        .skills-grid > div {
+          transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .focus-card:hover,
+        .project-item:hover,
+        .pcard:hover,
+        .skills-grid > div:hover {
+          transform: translateY(-3px);
+          border-color: #3b3b3f !important;
+        }
+
+        .cta-gradient {
+          background: linear-gradient(120deg, #ff7a45 0%, #e85a20 100%) !important;
+        }
+
+        .footer-grid {
+          display: grid;
+          gap: 32px;
+          grid-template-columns: 1fr;
+        }
+
+        .footer-grid a {
+          color: #999;
+          text-decoration: none;
+          font-size: 13px;
+          transition: color 0.15s ease;
+        }
+
+        .footer-grid a:hover {
+          color: #ff6b35;
+        }
+
+        @media (min-width: 700px) {
+          .stat-grid {
+            grid-template-columns: repeat(4, 1fr);
+          }
+
+          .footer-grid {
+            grid-template-columns: 2fr 1fr 1fr;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .focus-card,
+          .project-item,
+          .activity-item,
+          .pcard,
+          .skills-grid > div,
+          .btn-primary,
+          .btn-ghost,
+          .contact-pill {
+            transition: none;
+          }
+        }
+
         /* Full-bleed section bands */
         .band {
           width: 100vw;
@@ -249,17 +484,80 @@ export default function Portfolio() {
           border-bottom: 1px solid #1a1a1a;
         }
 
-        .pitch-grid > div {
-          background: #111113;
-          border: 1px solid #1f1f22;
-          border-radius: 8px;
-          padding: 22px 24px;
+        .pitch-stage {
+          margin-bottom: 44px;
         }
 
-        .pitch-grid .dark-card {
-          background: #1a1a1f !important;
-          border-color: #2a2a30 !important;
+        .stage-label {
+          font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          letter-spacing: 0.16em;
+          color: #777;
+          margin: 0 0 14px;
         }
+
+        .pcard {
+          background: #111113;
+          border: 1px solid #1f1f22;
+          border-radius: 10px;
+          padding: 24px;
+        }
+
+        .pcard h3 {
+          font-size: 17px;
+          font-weight: 650;
+          color: #e5e5e5;
+          margin: 0 0 10px;
+        }
+
+        .pcard p {
+          font-size: 15px;
+          color: #999;
+          line-height: 1.7;
+          margin: 0;
+        }
+
+        .pcard.dark-card {
+          background: #1a1a1f;
+          border-color: #2a2a30;
+        }
+
+        .option-tiles {
+          display: grid;
+          gap: 16px;
+        }
+
+        .option .opt {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 28px;
+          height: 28px;
+          border-radius: 8px;
+          background: rgba(255, 107, 53, 0.12);
+          color: #ff6b35;
+          font-weight: 700;
+          font-size: 13px;
+          margin-bottom: 12px;
+        }
+
+        .plist {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+
+        .plist li {
+          display: flex;
+          gap: 10px;
+          font-size: 15px;
+          color: #999;
+          line-height: 1.9;
+          align-items: baseline;
+        }
+
+        .mark.yes { color: #4cbf7a; }
+        .mark.no { color: #e0645c; }
 
         /* Desktop layout */
         @media (min-width: 1100px) {
@@ -291,10 +589,8 @@ export default function Portfolio() {
             order: 1;
           }
 
-          .pitch-grid {
-            grid-template-columns: 1fr 1fr !important;
-            column-gap: 48px !important;
-            align-items: start;
+          .option-tiles {
+            grid-template-columns: repeat(3, 1fr);
           }
 
           .skills-grid {
@@ -357,8 +653,12 @@ export default function Portfolio() {
             height: 16px !important;
           }
 
-          h1 {
+          h1:not(.hero-h1) {
             font-size: 28px !important;
+          }
+
+          .hero-h1 {
+            font-size: 40px !important;
           }
 
           section {
@@ -414,8 +714,12 @@ export default function Portfolio() {
             height: 6px !important;
           }
 
-          h1 {
+          h1:not(.hero-h1) {
             font-size: 24px !important;
+          }
+
+          .hero-h1 {
+            font-size: 36px !important;
           }
         }
       `}</style>
@@ -436,12 +740,7 @@ export default function Portfolio() {
                 <Link href="/ventures" className="nav-link">VENTURES</Link>
               </nav>
 
-              <button style={{ width: '36px', height: '36px', borderRadius: '50%', background: '#ff6b35', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', cursor: 'pointer' }}>
-                <svg width="16" height="16" fill="white" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="4"></circle>
-                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-                </svg>
-              </button>
+              <a href="mailto:contact@deandev10.info" className="contact-pill">CONTACT</a>
             </div>
           </div>
         </div>
@@ -451,58 +750,66 @@ export default function Portfolio() {
       <main style={{ maxWidth: '680px', margin: '0 auto', padding: '80px 24px' }}>
 
         {/* Hero */}
-        <section className="hero-grid" style={{ marginBottom: '40px' }}>
+        <section className="hero-grid" style={{ marginBottom: '40px', position: 'relative', paddingTop: '24px' }}>
           <div className="hero-media" style={{ marginBottom: '40px' }}>
-            <Image src="/zebu-day1-080.JPEG" alt="Dean Ball speaking on stage at a Superteam UK x Solana ecosystem event" width={680} height={400} priority sizes="(max-width: 768px) 100vw, 680px" style={{ borderRadius: '16px', cursor: 'pointer', objectFit: 'cover', width: '100%', height: 'auto' }} />
+            <Image src="/zebu-day1-080.JPEG" alt="Dean Ball speaking on stage at a Superteam UK x Solana ecosystem event" width={680} height={400} priority sizes="(max-width: 768px) 100vw, 680px" className="hero-photo" style={{ objectFit: 'cover', width: '100%', height: 'auto' }} />
           </div>
 
           <div className="hero-copy">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h1 style={{ fontSize: '36px', fontWeight: 700, color: '#e5e5e5', margin: 0 }}>
+            <p className="kicker" style={{ marginBottom: '20px' }}>PRODUCT ENGINEER / FOUNDER, DEV10 STUDIOS</p>
+            <h1 className="hero-h1">
               Hey, I&apos;m <span style={{ color: '#ff6b35' }}>Dean</span>.
             </h1>
-            <a href="mailto:contact@deandev10.info" className="email-button" style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#ff6b35', padding: '12px 24px', borderRadius: '8px', fontSize: '15px', color: 'white', border: 'none', textDecoration: 'none', fontWeight: 500, transition: 'transform 0.2s, box-shadow 0.2s' }}>
-              <svg width="18" height="18" fill="none" stroke="white" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-              </svg>
-            </a>
+            <p style={{ fontSize: '18px', color: '#a3a3a3', lineHeight: 1.6, margin: '24px 0 32px', maxWidth: '480px' }}>
+              No bullsh*t product engineer. AI-Native builder: web, mobile, smart contracts.
+            </p>
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '36px' }}>
+              <a href="mailto:contact@deandev10.info" className="btn-primary">Work with me</a>
+              <a href="#projects" className="btn-ghost">See the work</a>
+            </div>
+            <div className="social-row mono">
+              <a href="https://twitter.com/deandev10" target="_blank">X</a>
+              <span>/</span>
+              <a href="https://www.instagram.com/codewithdev10?igsh=MXJpbjZyNnJpdHdsNg%3D%3D&utm_source=qr" target="_blank">INSTAGRAM</a>
+              <span>/</span>
+              <a href="https://www.tiktok.com/@deandev10?_r=1&_t=ZN-95cRMQBAdDW" target="_blank">TIKTOK</a>
+              <span>/</span>
+              <a href="https://www.youtube.com/@deandev10" target="_blank">YOUTUBE</a>
+              <span>/</span>
+              <a href="https://github.com/DB0706" target="_blank">GITHUB</a>
+            </div>
           </div>
+        </section>
 
-          <p style={{ fontSize: '15px', color: '#999', marginBottom: '20px' }}>
-            No bullsh*t product engineer. AI-Native builder: web, mobile, smart contracts.
-          </p>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px', fontSize: '13px', color: '#666' }}>
-            <a href="https://twitter.com/deandev10" target="_blank" style={{ color: '#999', transition: 'color 0.2s' }}>X</a>
-            <span>/</span>
-            <a href="https://www.instagram.com/codewithdev10?igsh=MXJpbjZyNnJpdHdsNg%3D%3D&utm_source=qr" target="_blank" style={{ color: '#999', transition: 'color 0.2s' }}>Instagram</a>
-            <span>/</span>
-            <a href="https://www.tiktok.com/@deandev10?_r=1&_t=ZN-95cRMQBAdDW" target="_blank" style={{ color: '#999', transition: 'color 0.2s' }}>TikTok</a>
-            <span>/</span>
-            <a href="https://www.youtube.com/@deandev10" target="_blank" style={{ color: '#999', transition: 'color 0.2s' }}>YouTube</a>
-            <span>/</span>
-            <a href="https://github.com/DB0706" target="_blank" style={{ color: '#999', transition: 'color 0.2s' }}>GitHub</a>
-          </div>
-
-          <div style={{ display: 'flex', gap: '32px', marginBottom: '48px', flexWrap: 'wrap' }}>
+        {/* Stats strip */}
+        <section className="band stat-strip" aria-label="Track record">
+          <div className="stat-grid">
             <div>
-              <p style={{ fontSize: '13px', color: '#666' }}>Scaled 0-40k users as a solo dev</p>
+              <p className="stat-num mono">40k+</p>
+              <p className="stat-label">users scaled solo</p>
+            </div>
+            <div>
+              <p className="stat-num mono">1.7M+</p>
+              <p className="stat-label">games played</p>
+            </div>
+            <div>
+              <p className="stat-num mono">8 wks</p>
+              <p className="stat-label">blank repo to launched V1</p>
             </div>
             {(isLoading || githubData) && (
               <div>
-                <p style={{ fontSize: '13px', color: '#666' }}>
-                  {isLoading ? 'Loading...' : `${githubData?.totalContributions}+ commits (12mo)`}
-                </p>
+                <p className="stat-num mono">{isLoading ? '\u2026' : `${githubData?.totalContributions}+`}</p>
+                <p className="stat-label">commits, last 12 months</p>
               </div>
             )}
-          </div>
           </div>
         </section>
 
         {/* Recent Activity */}
         {(isLoading || githubData) && (
         <section id="activity" style={{ marginBottom: '40px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#e5e5e5', marginBottom: '24px' }}>Recent activity</h2>
+          <p className="kicker">LIVE FROM GITHUB</p>
+          <h2 className="h2-xl">Recent activity</h2>
 
           {/* GitHub Contribution Graph */}
           <div className="contribution-wrapper" style={{ background: '#0f0f0f', border: '1px solid #1a1a1a', borderRadius: '8px', padding: '24px', marginBottom: '24px' }}>
@@ -546,66 +853,85 @@ export default function Portfolio() {
 
         {/* Contracting Pitch */}
         <section className="band band-raised" style={{ marginBottom: '40px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#e5e5e5', marginBottom: '28px' }}>Working with me</h2>
-          <div className="pitch-grid" style={{ display: 'grid', gap: '28px', marginBottom: '48px' }}>
-            <div>
-              <p style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '6px' }}>What you need to know before contracting me:</p>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.7, margin: 0 }}>I sprint. Slowing me down is billable.</p>
-            </div>
+          <p className="kicker">01 / HOW I WORK</p>
+          <h2 className="h2-xl">Working with me</h2>
 
-            <div>
-              <p style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '6px' }}>What you need to give me:</p>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.7, margin: 0 }}>
-                A. A detailed list of every feature you want<br />
-                B. Nothing<br />
-                C. Something in between
-              </p>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.7, marginTop: '8px', marginBottom: 0 }}>Just give me whatever info or ideas you have. I&apos;ll run with it.</p>
-              <div className="dark-card" style={{ background: '#0f0f0f', border: '1px solid #1a1a1a', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
-                <p style={{ fontSize: '13px', color: '#999', fontStyle: 'italic', margin: 0 }}>&quot;Uber, but for dog walking.&quot;</p>
-                <p style={{ fontSize: '12px', color: '#666', marginTop: '8px', marginBottom: 0 }}>One line like this is a perfectly good starting point. A brief this size became a full product, taken to beta and sold.</p>
+          {/* Stage 1: the deal */}
+          <div className="pitch-stage">
+            <p style={{ fontSize: 'clamp(20px, 2.2vw, 26px)', fontWeight: 700, color: '#f0efec', margin: 0, letterSpacing: '-0.01em' }}>
+              I sprint. Slowing me down is billable.
+            </p>
+            <p style={{ fontSize: '15px', color: '#999', lineHeight: 1.7, margin: '10px 0 0', maxWidth: '640px' }}>
+              I&apos;m a product engineer, not just a dev. Whatever tool gets the job done, I&apos;ll use it. I don&apos;t limit myself to one stack.
+            </p>
+          </div>
+
+          {/* Stage 2: engagement types */}
+          <div className="pitch-stage">
+            <p className="stage-label">TWO WAYS TO WORK WITH ME</p>
+            <div className="cols-2" style={{ display: 'grid', gap: '16px' }}>
+              <div className="pcard">
+                <h3>One-off builds &amp; MVPs</h3>
+                <p>Tell me the end goal. I&apos;ll ship clean, working code, fast. You don&apos;t need to manage me, check in on me, or explain the &quot;why&quot; three times.</p>
+              </div>
+              <div className="pcard">
+                <h3>Long-term &amp; retainer</h3>
+                <p>Tell me what your business looks like when it&apos;s successful. I&apos;ll make sure your product gets you there.</p>
               </div>
             </div>
+          </div>
 
-            <div>
-              <p style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '6px' }}>What I actually do:</p>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.7, margin: 0 }}>I&apos;m a product engineer, not just a dev. Whatever tool gets the job done, I&apos;ll use it. I don&apos;t limit myself to one stack.</p>
+          {/* Stage 3: the brief */}
+          <div className="pitch-stage">
+            <p className="stage-label">WHAT YOU NEED TO GIVE ME</p>
+            <div className="option-tiles">
+              <div className="pcard option">
+                <span className="opt mono">A</span>
+                <p>A detailed list of every feature you want</p>
+              </div>
+              <div className="pcard option">
+                <span className="opt mono">B</span>
+                <p>Nothing</p>
+              </div>
+              <div className="pcard option">
+                <span className="opt mono">C</span>
+                <p>Something in between</p>
+              </div>
             </div>
-
-            <div>
-              <p style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '6px' }}>For one-off builds / MVPs:</p>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.7, margin: 0 }}>Tell me the end goal. I&apos;ll ship clean, working code, fast. You don&apos;t need to manage me, check in on me, or explain the &quot;why&quot; three times.</p>
+            <div className="pcard dark-card" style={{ marginTop: '16px' }}>
+              <p style={{ fontStyle: 'italic', color: '#d9d6d1', fontSize: '16px', margin: 0 }}>&quot;Uber, but for dog walking.&quot;</p>
+              <p style={{ fontSize: '14px', color: '#8f8b86', margin: '8px 0 0' }}>A real one-line brief that became a full product, taken to beta and sold. Just give me whatever info or ideas you have. I&apos;ll run with it.</p>
             </div>
+          </div>
 
-            <div>
-              <p style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '6px' }}>For long-term / retainer contracts:</p>
-              <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.7, margin: 0 }}>Tell me what your business looks like when it&apos;s successful. I&apos;ll make sure your product gets you there.</p>
+          {/* Stage 4: fit check */}
+          <div className="pitch-stage" style={{ marginBottom: 0 }}>
+            <p className="stage-label">FIT CHECK</p>
+            <div className="cols-2" style={{ display: 'grid', gap: '16px' }}>
+              <div className="pcard">
+                <h3>I fit best with teams who</h3>
+                <ul className="plist">
+                  <li><span className="mark yes">&#10003;</span>Need an MVP to show proof of concept</li>
+                  <li><span className="mark yes">&#10003;</span>Want expert clean up on an existing mess</li>
+                  <li><span className="mark yes">&#10003;</span>Value speed and results over process and updates</li>
+                </ul>
+              </div>
+              <div className="pcard">
+                <h3>Not the right fit if you</h3>
+                <ul className="plist">
+                  <li><span className="mark no">&#10007;</span>Need to micromanage sprints</li>
+                  <li><span className="mark no">&#10007;</span>Want me in every meeting that doesn&apos;t concern me</li>
+                  <li><span className="mark no">&#10007;</span>Often have to wait for approval from other people on your side</li>
+                </ul>
+              </div>
             </div>
-
-            <div>
-              <p style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '6px' }}>I fit best with teams/founders who:</p>
-              <ul style={{ margin: 0, padding: 0, listStyle: 'none', fontSize: '14px', color: '#999', lineHeight: 1.8 }}>
-                <li style={{ display: 'flex', gap: '8px' }}><span style={{ color: '#ff6b35' }}>•</span>Need an MVP to show proof of concept</li>
-                <li style={{ display: 'flex', gap: '8px' }}><span style={{ color: '#ff6b35' }}>•</span>Want expert clean up on an existing mess</li>
-                <li style={{ display: 'flex', gap: '8px' }}><span style={{ color: '#ff6b35' }}>•</span>Value speed and results over process and updates</li>
-              </ul>
-            </div>
-
-            <div>
-              <p style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '6px' }}>I&apos;m not the right fit if you:</p>
-              <ul style={{ margin: 0, padding: 0, listStyle: 'none', fontSize: '14px', color: '#999', lineHeight: 1.8 }}>
-                <li style={{ display: 'flex', gap: '8px' }}><span style={{ color: '#ff6b35' }}>•</span>Need to micromanage sprints</li>
-                <li style={{ display: 'flex', gap: '8px' }}><span style={{ color: '#ff6b35' }}>•</span>Want me to sit in every meeting that doesn&apos;t concern me</li>
-                <li style={{ display: 'flex', gap: '8px' }}><span style={{ color: '#ff6b35' }}>•</span>Often have to wait for opinions and approval from other people on your side</li>
-              </ul>
-            </div>
-
           </div>
         </section>
 
         {/* Skills */}
         <section id="skills" style={{ marginBottom: '120px', marginTop: '80px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#e5e5e5', marginBottom: '24px' }}>Skills</h2>
+          <p className="kicker">02 / CAPABILITIES</p>
+          <h2 className="h2-xl">Skills</h2>
 
           <div className="skills-grid" style={{ display: 'grid', gap: '16px' }}>
             {[
@@ -657,7 +983,8 @@ export default function Portfolio() {
 
         {/* Current Focus */}
         <section id="focus" className="band band-raised" style={{ marginBottom: '120px' }}>
-          <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '16px' }}>CURRENT FOCUS</p>
+          <p className="kicker">03 / NOW</p>
+          <h2 className="h2-xl">Current focus</h2>
 
           <div className="cols-2 focus-groups">
           <div>
@@ -694,7 +1021,8 @@ export default function Portfolio() {
 
         {/* Content / Building in Public */}
         <section id="content" style={{ marginBottom: '120px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#e5e5e5', marginBottom: '12px' }}>Learn with Dev<sup style={{ fontSize: '14px' }}>10</sup></h2>
+          <p className="kicker">04 / TEACHING</p>
+          <h2 className="h2-xl">Learn with Dev<sup style={{ fontSize: '0.45em' }}>10</sup></h2>
           <p style={{ fontSize: '15px', color: '#999', lineHeight: 1.7, marginBottom: '24px', maxWidth: '560px' }}>
             Educational content drawn from my own products: what I built, what worked, and what didn&apos;t. Teaching junior and new devs what correct infrastructure looks like and how to implement it. Client projects stay off camera.
           </p>
@@ -721,10 +1049,10 @@ export default function Portfolio() {
         </section>
 
         {/* CTA */}
-        <section className="band" style={{ background: '#ff6b35', paddingTop: '44px', paddingBottom: '44px', marginBottom: '120px' }}>
+        <section className="band cta-gradient" style={{ paddingTop: '52px', paddingBottom: '52px', marginBottom: '120px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
             <div>
-              <h2 style={{ fontSize: '26px', fontWeight: 700, color: '#140b05', margin: 0 }}>Got something to build?</h2>
+              <h2 style={{ fontSize: 'clamp(26px, 3vw, 38px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#140b05', margin: 0 }}>Got something to build?</h2>
               <p style={{ fontSize: '15px', color: 'rgba(20, 11, 5, 0.75)', margin: '6px 0 0' }}>A spec, a rough idea, or just the goal. Send it over and I&apos;ll run with it.</p>
             </div>
             <a href="mailto:contact@deandev10.info" style={{ background: '#0a0a0a', color: '#ffffff', padding: '14px 28px', borderRadius: '8px', fontSize: '15px', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>contact@deandev10.info</a>
@@ -733,7 +1061,8 @@ export default function Portfolio() {
 
         {/* Projects */}
         <section id="projects" style={{ marginBottom: '120px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#e5e5e5', marginBottom: '24px' }}>Projects</h2>
+          <p className="kicker">05 / SHIPPED</p>
+          <h2 className="h2-xl">Projects</h2>
 
           {/* Active Projects */}
           <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '12px', marginTop: '32px' }}>ACTIVE</p>
@@ -867,12 +1196,31 @@ export default function Portfolio() {
       </main>
 
       {/* Footer */}
-      <footer style={{ borderTop: '1px solid #1a1a1a', padding: '32px 0' }}>
+      <footer style={{ borderTop: '1px solid #1a1a1a', padding: '56px 0 32px' }}>
         <div style={{ maxWidth: '680px', margin: '0 auto', padding: '0 24px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <p style={{ fontSize: '13px', color: '#666' }}>© 2026 Dean Ball</p>
-            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ fontSize: '13px', color: '#999', background: 'none', border: 'none', cursor: 'pointer', transition: 'color 0.2s' }}>
-              Back to top
+          <div className="footer-grid">
+            <div>
+              <p style={{ fontSize: '14px', color: '#e5e5e5', fontWeight: 600, margin: '0 0 8px' }}>{'// Dean Dev'}<sup>10</sup></p>
+              <p style={{ fontSize: '13px', color: '#777', margin: 0, maxWidth: '300px', lineHeight: 1.6 }}>Product engineer and founder of Dev10 Studios. I build, ship and teach.</p>
+            </div>
+            <div style={{ display: 'grid', gap: '8px', alignContent: 'start' }}>
+              <Link href="/about">About</Link>
+              <Link href="/services">Services</Link>
+              <Link href="/projects">Projects</Link>
+              <Link href="/research">Research</Link>
+              <Link href="/ventures">Ventures</Link>
+            </div>
+            <div style={{ display: 'grid', gap: '8px', alignContent: 'start' }}>
+              <a href="https://github.com/DB0706" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://twitter.com/deandev10" target="_blank" rel="noopener noreferrer">X</a>
+              <a href="https://www.youtube.com/@deandev10" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="mailto:contact@deandev10.info">contact@deandev10.info</a>
+            </div>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '40px', paddingTop: '20px', borderTop: '1px solid #141414', flexWrap: 'wrap', gap: '12px' }}>
+            <p style={{ fontSize: '12px', color: '#555', margin: 0 }}>&copy; 2026 Dean Ball &middot; Dev10 Studios</p>
+            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ fontSize: '12px', color: '#999', background: 'none', border: 'none', cursor: 'pointer', transition: 'color 0.2s' }}>
+              Back to top &uarr;
             </button>
           </div>
         </div>
