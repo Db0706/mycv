@@ -744,7 +744,7 @@ export default function Portfolio() {
             </div>
 
             <p style={{ fontSize: '13px', color: '#666', margin: '28px 0 0' }}>
-              40k+ app users &middot; 2M+ games played across my builds
+              From apps I&apos;m proud of: 40k+ users &middot; 2M+ games played
             </p>
           </div>
         </section>
