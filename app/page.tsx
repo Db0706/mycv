@@ -449,7 +449,7 @@ export default function Portfolio() {
 
         @media (min-width: 700px) {
           .stat-grid {
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
           }
 
           .footer-grid {
@@ -786,15 +786,19 @@ export default function Portfolio() {
           <div className="stat-grid">
             <div>
               <p className="stat-num mono">40k+</p>
-              <p className="stat-label">users scaled solo</p>
+              <p className="stat-label">users across apps I&apos;ve built</p>
             </div>
             <div>
-              <p className="stat-num mono">1.7M+</p>
-              <p className="stat-label">games played</p>
+              <p className="stat-num mono">2M+</p>
+              <p className="stat-label">games played on my platforms</p>
+            </div>
+            <div>
+              <p className="stat-num mono">13</p>
+              <p className="stat-label">products designed &amp; built</p>
             </div>
             <div>
               <p className="stat-num mono">8 wks</p>
-              <p className="stat-label">blank repo to launched V1</p>
+              <p className="stat-label">fastest blank repo to launched V1</p>
             </div>
             {(isLoading || githubData) && (
               <div>
