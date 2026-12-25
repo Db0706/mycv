@@ -235,62 +235,30 @@ export default function Portfolio() {
           color: #e5e5e5;
         }
 
-        /* Full-bleed colour bands */
+        /* Full-bleed section bands */
         .band {
           width: 100vw;
           max-width: 100vw !important;
           margin-left: calc(50% - 50vw);
-          padding: 56px max(24px, calc(50vw - 536px));
+          padding: 64px max(24px, calc(50vw - 536px));
         }
 
-        .band-orange {
-          background: #ff6b35;
+        .band-raised {
+          background: #0d0d0f;
+          border-top: 1px solid #1a1a1a;
+          border-bottom: 1px solid #1a1a1a;
         }
 
-        .band-orange p,
-        .band-orange li {
-          color: #241206 !important;
+        .pitch-grid > div {
+          background: #111113;
+          border: 1px solid #1f1f22;
+          border-radius: 8px;
+          padding: 22px 24px;
         }
 
-        .band-orange li > span:first-child {
-          color: #241206 !important;
-        }
-
-        .band-orange .dark-card {
-          background: #140d08 !important;
-          border-color: rgba(0, 0, 0, 0.35) !important;
-        }
-
-        .band-orange .dark-card p {
-          color: #b5b0aa !important;
-        }
-
-        .band-orange .focus-card {
-          background: #120c08 !important;
-          border-color: rgba(0, 0, 0, 0.3) !important;
-        }
-
-        .band-orange .focus-card:hover {
-          border-color: rgba(0, 0, 0, 0.6) !important;
-        }
-
-        .band-orange .focus-card h3 {
-          color: #e5e5e5 !important;
-        }
-
-        .band-orange .focus-card p {
-          color: #a3a09b !important;
-        }
-
-        .band-orange .focus-card span {
-          color: #8a8580 !important;
-        }
-
-        .band-orange .focus-card .status-building,
-        .band-orange .focus-card .status-growing,
-        .band-orange .focus-card .status-sharing {
-          color: #ff6b35 !important;
-          background: rgba(255, 107, 53, 0.12) !important;
+        .pitch-grid .dark-card {
+          background: #1a1a1f !important;
+          border-color: #2a2a30 !important;
         }
 
         /* Desktop layout */
@@ -577,7 +545,8 @@ export default function Portfolio() {
         )}
 
         {/* Contracting Pitch */}
-        <section className="band band-orange" style={{ marginBottom: '40px' }}>
+        <section className="band band-raised" style={{ marginBottom: '40px' }}>
+          <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#e5e5e5', marginBottom: '28px' }}>Working with me</h2>
           <div className="pitch-grid" style={{ display: 'grid', gap: '28px', marginBottom: '48px' }}>
             <div>
               <p style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '6px' }}>What you need to know before contracting me:</p>
@@ -687,7 +656,7 @@ export default function Portfolio() {
         </section>
 
         {/* Current Focus */}
-        <section id="focus" className="band band-orange" style={{ marginBottom: '120px' }}>
+        <section id="focus" className="band band-raised" style={{ marginBottom: '120px' }}>
           <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '16px' }}>CURRENT FOCUS</p>
 
           <div className="cols-2 focus-groups">
@@ -748,6 +717,17 @@ export default function Portfolio() {
               <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>@codewithdev10</h3>
               <p style={{ fontSize: '13px', color: '#999', lineHeight: 1.6 }}>Real systems built from scratch: OS, apps, and infrastructure, showing what correct architecture looks like.</p>
             </a>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="band" style={{ background: '#ff6b35', paddingTop: '44px', paddingBottom: '44px', marginBottom: '120px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
+            <div>
+              <h2 style={{ fontSize: '26px', fontWeight: 700, color: '#140b05', margin: 0 }}>Got something to build?</h2>
+              <p style={{ fontSize: '15px', color: 'rgba(20, 11, 5, 0.75)', margin: '6px 0 0' }}>A spec, a rough idea, or just the goal. Send it over and I&apos;ll run with it.</p>
+            </div>
+            <a href="mailto:contact@deandev10.info" style={{ background: '#0a0a0a', color: '#ffffff', padding: '14px 28px', borderRadius: '8px', fontSize: '15px', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>contact@deandev10.info</a>
           </div>
         </section>
 
