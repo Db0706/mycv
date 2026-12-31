@@ -914,7 +914,7 @@ export default function Portfolio() {
               },
               {
                 title: 'Games & Engines',
-                proof: 'Built a custom AI game engine powering 1.7M+ games played.',
+                proof: 'Built a custom AI game engine powering 2M+ games played.',
                 tags: ['Custom Engines', 'Unity', 'Godot', 'C#', 'Multiplayer Networking', 'Procedural Generation'],
               },
               {
@@ -1073,7 +1073,7 @@ export default function Portfolio() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
                   <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Scrolly</h3>
-                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Swipeable feed of free arcade and kids games, rebuilt and back live on the Solana Seeker. The original platform scaled from 0 to 40k+ users and 1.7M+ games played.</p>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Swipeable feed of free arcade and kids games, rebuilt and back live on the Solana Seeker. 40k+ users and 2M+ games played to date.</p>
                 </div>
                 <span className="project-badge-live" style={{ textDecoration: 'none' }}>LIVE</span>
               </div>

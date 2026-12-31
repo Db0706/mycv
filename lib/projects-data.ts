@@ -297,11 +297,11 @@ export const projectsData: Project[] = [
     category: 'Gaming · Mobile · Solana Seeker',
     status: 'live',
     tagline: 'A feed of quick, free games, back live on the Solana Seeker',
-    description: 'Swipeable feed of free arcade and kids games, rebuilt and back live on the Solana Seeker. The original platform scaled from 0 to 40k+ users and 1.7M+ games played.',
+    description: 'Swipeable feed of free arcade and kids games, rebuilt and back live on the Solana Seeker. 40k+ users and 2M+ games played to date.',
     fullDescription: [
       'Scrolly is a feed of quick, free games for the Solana Seeker. Swipe to the next game, keep playing to fill the power bar and raise your multiplier up to x10, then submit your points and climb the weekly leaderboard.',
       'I rebuilt it as a local-first app. Points and profiles are saved on the phone and the games keep working offline, while one small Cloudflare Worker handles batched syncs and cached leaderboards, so running costs stay close to zero. There is no sign-up, no ads and no in-app purchases. Linking a Solana wallet is optional and never moves funds.',
-      'The original Scrolly platform was a hackathon winner, with V1 built in 8 weeks as my first deep dive into Next.js and TypeScript. It scaled to 40k+ users and 1.7M+ games played with no retention gimmicks, backed by a custom AI game engine, tournament systems, payment infrastructure and a B2B developer dashboard.',
+      'The original Scrolly platform was a hackathon winner, with V1 built in 8 weeks as my first deep dive into Next.js and TypeScript. It scaled to 40k+ users with no retention gimmicks, and Scrolly has now passed 2M games played. The platform was backed by a custom AI game engine, tournament systems, payment infrastructure and a B2B developer dashboard.',
     ],
     image: '/projects/scrolly/cover.jpg',
     tech: [
@@ -320,9 +320,11 @@ export const projectsData: Project[] = [
       'Batched syncs and cached reads to keep hosting costs near zero',
     ],
     stats: [
-      { label: 'Users, original platform', value: '40k+' },
-      { label: 'Games played, original platform', value: '1.7M+' },
+      { label: 'Users', value: '40k+' },
+      { label: 'Games played', value: '2M+' },
     ],
+    liveUrl: 'https://scrolly.deandev10.info',
+    liveLabel: 'Visit Scrolly',
     availability: 'Live on the Solana dApp Store for Solana Seeker. Free to play.',
     showcase: {
       accent: '#b021e0',

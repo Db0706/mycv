@@ -29,7 +29,7 @@ export const servicesData: Service[] = [
       'Monetisation and go-to-market built into the product, not bolted on',
     ],
     proof: [
-      { slug: 'scrolly', label: 'Scrolly', note: '0 to 40k+ users and 1.7M+ games played, solo' },
+      { slug: 'scrolly', label: 'Scrolly', note: '0 to 40k+ users and 2M+ games played, solo' },
       { slug: 'slops', label: 'SLOPS', note: 'built solo from a blank repo, live on the Solana dApp Store' },
       { slug: 'litmus', label: 'Litmus', note: 'AI pre-audit platform, live in production' },
       { slug: 'how-we-met', label: 'How We Met', note: 'AI storybook product, live at foreverinpages.com' },
@@ -130,7 +130,7 @@ export const servicesData: Service[] = [
       { slug: 'litmus', label: 'Litmus', note: 'two-engine AI audit platform, live' },
       { slug: 'network-and-chill', label: 'Network & Chill', note: 'standalone self-hosted AI model for a members club' },
       { slug: 'how-we-met', label: 'How We Met', note: 'grounded AI story generation, live product' },
-      { slug: 'ai-game-engine', label: 'AI Game Engine', note: 'AI-driven generation pipelines powering 1.7M+ games' },
+      { slug: 'ai-game-engine', label: 'AI Game Engine', note: 'AI-driven generation pipelines powering 2M+ games' },
     ],
     stack: ['Claude API', 'OpenAI API', 'MCP', 'Agent workflows', 'Python', 'TypeScript'],
   },

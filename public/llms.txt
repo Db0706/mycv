@@ -13,7 +13,7 @@ Canonical site: https://www.deandev10.info
 - Dean Ball, known online as DeanDev10. Founder of Dev10 Studios.
 - Former military aircraft engineer, self-taught software engineer.
 - Shipped and scaled products solo: Scrolly went from blank repo to launched V1 in 8 weeks
-  and scaled to 40k+ users and 1.7M+ games played with Dean as the only engineer.
+  and scaled to 40k+ users and 2M+ games played with Dean as the only engineer.
 - Led the development team on a custom Android OS for Web3 traders (AOSP and kernel to launcher).
 - Independent privacy researcher through Nocturne (protocol-level privacy R&D on Solana).
 - Makes educational developer content teaching junior developers correct infrastructure.
@@ -43,7 +43,7 @@ Canonical site: https://www.deandev10.info
   retrieval, client-side ZK proofs, account-state verification.
   https://nocturneprivacy.xyz · https://research.nocturneprivacy.xyz
 - Scrolly (live): feed of free arcade and kids games, rebuilt local-first for the Solana Seeker.
-  The original platform scaled from 0 to 40k+ users and 1.7M+ games played.
+  40k+ users and 2M+ games played to date. https://scrolly.deandev10.info
   https://www.deandev10.info/projects/scrolly
 - Trader-Native Mobile OS (past): led the team building a custom Android OS for Web3 traders.
   https://www.deandev10.info/projects/trader-native-os

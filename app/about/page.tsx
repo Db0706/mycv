@@ -90,7 +90,7 @@ export default function AboutPage() {
         <h2 style={h2}>What I&apos;ve built</h2>
         <p style={p}>
           I build products end to end, usually alone. The original Scrolly platform went from a blank repo to a launched V1
-          in 8 weeks and scaled to 40k+ users and 1.7M+ games played with me as the only engineer, on a £-shoestring
+          in 8 weeks and scaled to 40k+ users and 2M+ games played with me as the only engineer, on a £-shoestring
           marketing budget. Along the way I built its custom AI game engine, tournament infrastructure, payments and
           a B2B developer dashboard with an SDK integrated by third-party clients.
         </p>
