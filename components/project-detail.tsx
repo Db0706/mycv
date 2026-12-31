@@ -177,7 +177,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         )}
 
         {project.availability && (
-          <p style={{ fontSize: '14px', color: '#999', margin: '-32px 0 48px' }}>{project.availability}</p>
+          <p style={{ fontSize: '14px', color: '#999', margin: project.liveUrl ? '-32px 0 48px' : '-24px 0 48px' }}>{project.availability}</p>
         )}
 
         {showcase && <ShowcaseHero showcase={showcase} />}

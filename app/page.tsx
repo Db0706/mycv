@@ -1068,6 +1068,17 @@ export default function Portfolio() {
               </div>
             </Link>
 
+            <Link href="/projects/scrolly" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+              <Image className="project-cover" src="/projects/scrolly/cover.jpg" alt="Scrolly preview" width={1200} height={630} sizes="(max-width: 1100px) 100vw, 550px" />
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
+                <div style={{ flex: 1 }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Scrolly</h3>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Swipeable feed of free arcade and kids games, rebuilt and back live on the Solana Seeker. The original platform scaled from 0 to 40k+ users and 1.7M+ games played.</p>
+                </div>
+                <span className="project-badge-live" style={{ textDecoration: 'none' }}>LIVE</span>
+              </div>
+            </Link>
+
             <Link href="/projects/tg-line-bots" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
@@ -1102,16 +1113,6 @@ export default function Portfolio() {
               </div>
             </Link>
 
-            <Link href="/projects/scrolly" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
-                <div style={{ flex: 1 }}>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Scrolly</h3>
-                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Game publishing platform scaled from 0 to 40k+ users and 1.7M+ games played as a solo dev. Sunset in 2026.</p>
-                </div>
-                <span className="project-badge-repo" style={{ textDecoration: 'none' }}>SUNSET</span>
-              </div>
-            </Link>
-
             <Link href="/projects/trader-native-os" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
@@ -1126,7 +1127,7 @@ export default function Portfolio() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
                   <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>AI Game Engine</h3>
-                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Custom AI game engine enabling rapid game creation, deployment, and publishing infrastructure with 3rd party client integrations. Sunset alongside Scrolly in 2026.</p>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Custom AI game engine enabling rapid game creation, deployment, and publishing infrastructure with 3rd party client integrations. Sunset with the original Scrolly platform in 2026.</p>
                 </div>
                 <span className="project-badge-repo" style={{ textDecoration: 'none' }}>SUNSET</span>
               </div>

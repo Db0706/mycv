@@ -115,9 +115,8 @@ happens when Dean pushes `main` after review.
 
 ## Needs Dean's confirmation (flagged, not invented)
 
-- **Scrolly relaunch**: the brief says to distinguish the original platform from a relaunched
-  native free-to-play app. The site still describes Scrolly as sunset in 2026. I need the
-  relaunch facts (name, platform, status, link) before touching that case study.
+- **Scrolly relaunch**: resolved 31 December 2026. Dean confirmed it is live again on the Solana
+  Seeker. The case study now leads with the new app and labels the old numbers as the original platform.
 - **Award evidence links**: Solana Mobile hackathon and Superteam UK Builder of the Year are
   stated on /about as recognition (your words), with no "independently verified" claim. Send
   me announcement URLs and I'll add outbound links.

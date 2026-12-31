@@ -42,7 +42,8 @@ Canonical site: https://www.deandev10.info
 - Nocturne (R&D): protocol-level privacy infrastructure research on Solana: private account
   retrieval, client-side ZK proofs, account-state verification.
   https://nocturneprivacy.xyz · https://research.nocturneprivacy.xyz
-- Scrolly (past): game publishing platform, 0 to 40k+ users and 1.7M+ games played, solo.
+- Scrolly (live): feed of free arcade and kids games, rebuilt local-first for the Solana Seeker.
+  The original platform scaled from 0 to 40k+ users and 1.7M+ games played.
   https://www.deandev10.info/projects/scrolly
 - Trader-Native Mobile OS (past): led the team building a custom Android OS for Web3 traders.
   https://www.deandev10.info/projects/trader-native-os

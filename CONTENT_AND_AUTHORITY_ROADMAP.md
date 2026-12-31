@@ -48,8 +48,7 @@ Each article: 1 internal link to a service page, 1 to a project, 1 outbound auth
 
 ## Case-study upgrades (need Dean's input)
 
-- **Scrolly**: split historical platform vs relaunched native free-to-play app once facts are
-  provided (name, store links, status, metrics). Two clearly-dated sections on one page.
+- **Scrolly**: relaunch page done (31 December 2026). Add metrics for the new app when there are some.
 - **Nocturne**: expand with the wallet → tooling → protocol-research timeline; link specific
   publications on research.nocturneprivacy.xyz with dates and finding-type labels.
 - **Litmus**: add measurable outcomes when shareable (audits run, verdict distribution).
@@ -75,7 +74,7 @@ Each article: 1 internal link to a service page, 1 to a project, 1 outbound auth
 ## 90-day roadmap
 
 **Days 1-14 (now):** deploy this work; verify Search Console + Bing; submit sitemap;
-IndexNow key; profile consistency pass; send award links + Scrolly relaunch facts.
+IndexNow key; profile consistency pass; send award links.
 
 **Days 15-45:** articles system + first two articles (1 and 4 from the backlog); custom
 1200x630 OG image template (needs branding approval); case-study field upgrades; Nocturne
