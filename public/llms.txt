@@ -32,9 +32,10 @@ Canonical site: https://www.deandev10.info
   https://play.slops.world. https://www.deandev10.info/projects/slops
 - How We Met / Forever in Pages (live): AI-written personalised storybooks with strict
   grounding checks. https://foreverinpages.com · https://www.deandev10.info/projects/how-we-met
-- Split Room (live): cooperative two-player escape rooms, cross-play across web, iOS and
-  Android. https://www.deandev10.info/projects/split-room
-- Litmus (active): AI pre-audit platform for smart contracts, databases and payment flows.
+- Split Room (live): cooperative two-player escape rooms, five open now, cross-play
+  across web, iOS and Android. https://www.deandev10.info/projects/split-room
+- Litmus (live): AI pre-audit platform for smart contracts, with database and
+  payment-flow audits coming soon.
   https://www.deandev10.info/projects/litmus
 - Network & Chill (active, client): lead engineer for a members club's iOS/Android apps,
   standalone self-hosted AI model and backend. https://www.deandev10.info/projects/network-and-chill

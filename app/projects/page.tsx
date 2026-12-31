@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { projectsData } from '@/lib/projects-data';
 
@@ -38,13 +39,13 @@ const breadcrumbJsonLd = {
 
 export default function ProjectsIndexPage() {
   return (
-    <div style={{ background: '#0a0a0a', color: '#e5e5e5', minHeight: '100vh', fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
+    <div style={{ background: '#0a0a0a', color: '#e5e5e5', minHeight: '100vh', fontFamily: "var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <header style={{ borderBottom: '1px solid #1a1a1a' }}>
-        <div style={{ maxWidth: '680px', margin: '0 auto', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Link href="/" style={{ fontSize: '13px', color: '#999', letterSpacing: '0.5px', textDecoration: 'none' }}>// Dean Dev<sup>10</sup></Link>
           <nav style={{ display: 'flex', gap: '20px' }}>
             <Link href="/about" style={{ fontSize: '13px', color: '#999', textDecoration: 'none' }}>ABOUT</Link>
@@ -54,7 +55,7 @@ export default function ProjectsIndexPage() {
         </div>
       </header>
 
-      <main style={{ maxWidth: '680px', margin: '0 auto', padding: '64px 24px' }}>
+      <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '64px 24px' }}>
         <nav aria-label="Breadcrumb" style={{ marginBottom: '24px', fontSize: '13px', color: '#666' }}>
           <Link href="/" style={{ color: '#999', textDecoration: 'none' }}>Home</Link>
           <span style={{ margin: '0 8px' }}>/</span>
@@ -73,13 +74,16 @@ export default function ProjectsIndexPage() {
           return (
             <section key={group.label} style={{ marginBottom: '40px' }}>
               <h2 style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '12px' }}>{group.label}</h2>
-              <div style={{ display: 'grid', gap: '12px' }}>
+              <div style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 380px), 1fr))' }}>
                 {items.map((project) => (
                   <Link
                     key={project.slug}
                     href={`/projects/${project.slug}`}
-                    style={{ background: '#0f0f0f', border: '1px solid #1a1a1a', borderRadius: '8px', padding: '20px', textDecoration: 'none', display: 'block' }}
+                    style={{ background: '#0f0f0f', border: '1px solid #1a1a1a', borderRadius: '10px', padding: '20px', textDecoration: 'none', display: 'block', overflow: 'hidden' }}
                   >
+                    {project.showcase && (
+                      <Image src={project.image} alt={`${project.title} preview`} width={1200} height={630} sizes="(max-width: 860px) 100vw, 480px" style={{ display: 'block', width: 'calc(100% + 40px)', maxWidth: 'none', height: 'auto', margin: '-20px -20px 20px', borderBottom: '1px solid #1a1a1a' }} />
+                    )}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                       <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', margin: 0 }}>{project.title}</h3>
                       <span style={{ fontSize: '11px', color: '#666' }}>· {project.category}</span>
@@ -94,7 +98,7 @@ export default function ProjectsIndexPage() {
       </main>
 
       <footer style={{ borderTop: '1px solid #1a1a1a', padding: '32px 0' }}>
-        <div style={{ maxWidth: '680px', margin: '0 auto', padding: '0 24px', display: 'flex', justifyContent: 'space-between' }}>
+        <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px', display: 'flex', justifyContent: 'space-between' }}>
           <p style={{ fontSize: '13px', color: '#666', margin: 0 }}>© 2026 Dean Ball</p>
           <Link href="/" style={{ fontSize: '13px', color: '#999', textDecoration: 'none' }}>Back to home</Link>
         </div>

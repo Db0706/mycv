@@ -204,6 +204,19 @@ export default function Portfolio() {
           word-wrap: break-word;
         }
 
+        .project-item:has(.project-cover) {
+          overflow: hidden;
+        }
+
+        .project-cover {
+          display: block;
+          width: calc(100% + 40px);
+          max-width: none;
+          height: auto;
+          margin: -20px -20px 20px;
+          border-bottom: 1px solid #1a1a1a;
+        }
+
         .project-item:hover {
           border-color: #262626;
         }
@@ -1012,6 +1025,7 @@ export default function Portfolio() {
           <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#666', marginBottom: '12px', marginTop: '32px' }}>ACTIVE</p>
           <div className="cols-2" style={{ display: 'grid', gap: '12px', marginBottom: '32px' }}>
             <Link href="/projects/slops" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+              <Image className="project-cover" src="/projects/slops/cover.jpg" alt="SLOPS preview" width={1200} height={630} sizes="(max-width: 1100px) 100vw, 550px" />
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
                   <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>SLOPS</h3>
@@ -1022,32 +1036,35 @@ export default function Portfolio() {
             </Link>
 
             <Link href="/projects/how-we-met" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+              <Image className="project-cover" src="/projects/how-we-met/cover.jpg" alt="How We Met preview" width={1200} height={630} sizes="(max-width: 1100px) 100vw, 550px" />
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
                   <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>How We Met</h3>
-                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>AI-written, personalised storybooks about how a couple met. Answer a few questions, add photos, and get a designed book to read online, download, or gift. Live at foreverinpages.com.</p>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>AI-written, personalised storybooks about how a couple met. Answer a few questions, add photos, and get a designed book to read online, download, gift, or have printed as a hardback. Live at foreverinpages.com.</p>
                 </div>
                 <span className="project-badge-live" style={{ textDecoration: 'none' }}>LIVE</span>
               </div>
             </Link>
 
             <Link href="/projects/split-room" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+              <Image className="project-cover" src="/projects/split-room/cover.jpg" alt="Split Room preview" width={1200} height={630} sizes="(max-width: 1100px) 100vw, 550px" />
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
                   <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Split Room</h3>
-                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Two screens. One way out. Cooperative two-player escape rooms for people in different places, talking over a call. Cross-play across web, iOS and Android.</p>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>Two screens. One way out. Cooperative two-player escape rooms for people in different places, talking over a call. Five rooms open now. Cross-play across web, iOS and Android.</p>
                 </div>
                 <span className="project-badge-live" style={{ textDecoration: 'none' }}>LIVE</span>
               </div>
             </Link>
 
             <Link href="/projects/litmus" className="project-item" style={{ textDecoration: 'none', cursor: 'pointer' }}>
+              <Image className="project-cover" src="/projects/litmus/cover.jpg" alt="Litmus preview" width={1200} height={630} sizes="(max-width: 1100px) 100vw, 550px" />
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                 <div style={{ flex: 1 }}>
                   <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#e5e5e5', marginBottom: '8px' }}>Litmus</h3>
-                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>AI pre-audit tool covering smart contracts, databases, and payment flows. One clear verdict before you ship: Ready, Testnet only, or Not ready.</p>
+                  <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.6 }}>AI pre-audit tool for smart contracts, with database and payment-flow audits coming soon. One clear verdict before you ship: Ready, Testnet only, or Not ready.</p>
                 </div>
-                <span className="project-badge-live" style={{ textDecoration: 'none' }}>ACTIVE</span>
+                <span className="project-badge-live" style={{ textDecoration: 'none' }}>LIVE</span>
               </div>
             </Link>
 

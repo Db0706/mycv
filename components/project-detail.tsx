@@ -5,11 +5,14 @@ import { type Project } from '@/lib/projects-data';
 import { ArrowLeft, ExternalLink, Code, Share2, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
+import { GalleryBlock, ShowcaseHero, showcaseCss } from '@/components/project-showcase';
 
 export default function ProjectDetail({ project }: { project: Project }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const projectImages = project.images || (project.image ? [project.image] : []);
+  const showcase = project.showcase;
+  const pageWidth = showcase ? '1080px' : '680px';
+  const projectImages = showcase ? [] : project.images || (project.image ? [project.image] : []);
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev + 1) % projectImages.length);
@@ -44,7 +47,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
     <>
       <style jsx global>{`
         * {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+          font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           box-sizing: border-box;
         }
 
@@ -86,10 +89,11 @@ export default function ProjectDetail({ project }: { project: Project }) {
           }
         }
       `}</style>
+      {showcase && <style dangerouslySetInnerHTML={{ __html: showcaseCss }} />}
 
       {/* Header */}
       <header style={{ borderBottom: '1px solid #1a1a1a', position: 'sticky', top: 0, background: 'rgba(10, 10, 10, 0.8)', backdropFilter: 'blur(12px)', zIndex: 50 }}>
-        <div style={{ maxWidth: '680px', margin: '0 auto', padding: '16px 24px' }}>
+        <div style={{ maxWidth: pageWidth, margin: '0 auto', padding: '16px 24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Link href="/" style={{ fontSize: '13px', color: '#999', letterSpacing: '0.5px', textDecoration: 'none' }}>// Dean Dev<sup>10</sup></Link>
 
@@ -102,7 +106,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
       </header>
 
       {/* Main Content */}
-      <main style={{ maxWidth: '680px', margin: '0 auto', padding: '80px 24px' }}>
+      <main style={{ width: '100%', maxWidth: pageWidth, margin: '0 auto', padding: showcase ? '56px 24px 80px' : '80px 24px' }}>
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" style={{ marginBottom: '24px', fontSize: '13px', color: '#666' }}>
           <Link href="/" style={{ color: '#999', textDecoration: 'none' }}>Home</Link>
@@ -171,6 +175,12 @@ export default function ProjectDetail({ project }: { project: Project }) {
             ))}
           </div>
         )}
+
+        {project.availability && (
+          <p style={{ fontSize: '14px', color: '#999', margin: '-32px 0 48px' }}>{project.availability}</p>
+        )}
+
+        {showcase && <ShowcaseHero showcase={showcase} />}
 
         {/* Hero Image Carousel */}
         {projectImages.length > 0 && (
@@ -287,7 +297,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         )}
 
         {/* Full Description */}
-        <section style={{ marginBottom: '48px' }}>
+        <section style={{ marginBottom: showcase ? '72px' : '48px', maxWidth: '720px' }}>
           <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#e5e5e5', marginBottom: '24px' }}>Overview</h2>
           {project.fullDescription.map((paragraph, index) => (
             <p key={index} style={{ fontSize: '16px', color: '#999', lineHeight: 1.8, marginBottom: '16px' }}>
@@ -296,11 +306,15 @@ export default function ProjectDetail({ project }: { project: Project }) {
           ))}
         </section>
 
+        {showcase?.galleries.map((gallery, index) => (
+          <GalleryBlock key={index} gallery={gallery} />
+        ))}
+
         {/* Features */}
         {project.features && project.features.length > 0 && (
           <section style={{ marginBottom: '48px' }}>
             <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#e5e5e5', marginBottom: '24px' }}>Key Features</h2>
-            <div style={{ display: 'grid', gap: '12px' }}>
+            <div className={showcase ? 'sc-features' : undefined} style={{ display: 'grid', gap: '12px' }}>
               {project.features.map((feature, index) => (
                 <div key={index} style={{ display: 'flex', alignItems: 'start', gap: '12px', padding: '16px', background: '#0f0f0f', border: '1px solid #1a1a1a', borderRadius: '8px' }}>
                   <span style={{ color: '#ff6b35', fontSize: '20px', lineHeight: 1 }}>•</span>
@@ -323,6 +337,16 @@ export default function ProjectDetail({ project }: { project: Project }) {
           </div>
         </section>
 
+        {showcase && project.liveUrl && (
+          <section className="sc-cta">
+            <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#e5e5e5', margin: 0 }}>See {project.title} for yourself</h2>
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#ff6b35', color: 'white', padding: '12px 24px', borderRadius: '8px', fontSize: '14px', fontWeight: 500, textDecoration: 'none' }}>
+              <ExternalLink size={16} />
+              {project.liveLabel || 'Visit Live Site'}
+            </a>
+          </section>
+        )}
+
         {/* Back Link */}
         <div style={{ paddingTop: '48px', borderTop: '1px solid #1a1a1a' }}>
           <Link href="/projects" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: '#999', textDecoration: 'none', transition: 'color 0.2s', padding: 0 }}>
@@ -334,7 +358,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
 
       {/* Footer */}
       <footer style={{ borderTop: '1px solid #1a1a1a', padding: '32px 0' }}>
-        <div style={{ maxWidth: '680px', margin: '0 auto', padding: '0 24px' }}>
+        <div style={{ maxWidth: pageWidth, margin: '0 auto', padding: '0 24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <p style={{ fontSize: '13px', color: '#666' }}>© 2026 Dean Ball</p>
             <Link href="/" style={{ fontSize: '13px', color: '#999', textDecoration: 'none', transition: 'color 0.2s' }}>
